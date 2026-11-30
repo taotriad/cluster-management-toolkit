@@ -1498,6 +1498,11 @@ kubernetes_resources: dict[tuple[str, str], dict[str, list[str] | str | bool]] =
         "api": "admissionchecks",
         "namespaced": False,
     },
+    ("CapacityBufferConfig", "kueue.x-k8s.io"): {
+        "api_paths": ["apis/kueue.x-k8s.io/v1alpha1/"],
+        "api": "capacitybufferconfigs",
+        "namespaced": False,
+    },
     ("CapacityProvider", "kueue.x-k8s.io"): {
         "api_paths": ["apis/kueue.x-k8s.io/v1alpha1/"],
         "api": "capacityproviders",
@@ -1525,6 +1530,11 @@ kubernetes_resources: dict[tuple[str, str], dict[str, list[str] | str | bool]] =
                       "apis/kueue.x-k8s.io/v1beta1/"],
         "api": "localqueues",
     },
+    ("MultiKueueCapacityProviderConfig", "kueue.x-k8s.io"): {
+        "api_paths": ["apis/kueue.x-k8s.io/v1alpha1/"],
+        "api": "multikueuecapacityproviderconfigs",
+        "namespaced": False,
+    },
     ("MultiKueueCluster", "kueue.x-k8s.io"): {
         "api_paths": ["apis/kueue.x-k8s.io/v1beta2/",
                       "apis/kueue.x-k8s.io/v1beta1/"],
@@ -1540,6 +1550,11 @@ kubernetes_resources: dict[tuple[str, str], dict[str, list[str] | str | bool]] =
     ("PreemptionConfig", "kueue.x-k8s.io"): {
         "api_paths": ["apis/kueue.x-k8s.io/v1alpha1/"],
         "api": "preemptionconfigs",
+        "namespaced": False,
+    },
+    ("PreemptionLimit", "kueue.x-k8s.io"): {
+        "api_paths": ["apis/kueue.x-k8s.io/v1alpha1/"],
+        "api": "preemptionlimits",
         "namespaced": False,
     },
     ("ProvisioningRequestConfig", "kueue.x-k8s.io"): {
