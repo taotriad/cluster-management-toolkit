@@ -2,9 +2,7 @@
 - name: "intel-gpu-resource-driver"
   show_in_selector: false
   matchkeys:
-    - pod_name: "intel-gpu-resource-driver-"
-    # yamllint disable-line rule:line-length
-    - image_name: "/intel/intel-resource-drivers-for-kubernetes/intel-gpu-resource-driver"
+    - image_regex: '^.*/intel-gpu-resource-driver.*'
   parser_rules:
     - name: "glog"
     - name: "custom_line"

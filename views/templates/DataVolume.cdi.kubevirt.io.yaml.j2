@@ -9,10 +9,17 @@ listview:
   name: "Data Volumes"
   group: "Storage & Backups"
   field_indexes:
+    Wide:
+      fields: ["namespace", "name", "controller",
+               "progress", "restarts", "phase", "age"]
+      sortcolumn: "namespace"
     Normal:
       fields: ["namespace", "name", "progress", "restarts", "phase", "age"]
       sortcolumn: "namespace"
   fields:
+    {%- for line in field_controller.split("\n") %}
+    {{ line }}
+    {%- endfor %}
     phase:
       header: "Phase:"
       path: "status#phase"
@@ -114,6 +121,10 @@ listview:
               field_colors:
                 - context: "main"
                   type: "status_unknown"
+            "<unset>":
+              field_colors:
+                - context: "types"
+                  type: "unset"
             UploadFailed:
               field_colors:
                 - context: "main"
@@ -153,7 +164,7 @@ infoview:
   infopad:
     row_indexes:
       Normal:
-        fields: ["persistent_volume_claim",
+        fields: ["controller", "persistent_volume_claim",
                  "source_header",
                  "source_http_header",
                  "source_http_uri",
@@ -173,6 +184,9 @@ infoview:
               "ReadOnlyMany": "ROX"
         type: "raw"
         formatter: "list"
+      {%- for line in row_controller.split("\n") %}
+      {{ line }}
+      {%- endfor %}
       persistent_volume_claim:
         header: [["P", ["main", "infoheader_shortcut"]],
                  ["ersistent Volume Claim:", ["main", "infoheader"]]]
@@ -280,6 +294,10 @@ infoview:
                 field_colors:
                   - context: "main"
                     type: "status_unknown"
+              "<unset>":
+                field_colors:
+                  - context: "types"
+                    type: "unset"
               UploadFailed:
                 field_colors:
                   - context: "main"
@@ -328,6 +346,9 @@ infoview:
         default: "<unset>"
         type: "str"
   shortcuts:
+    {%- for line in shortcut_controller.split("\n") %}
+    {{ line }}
+    {%- endfor %}
     "Persistent Volume Claim":
       key: "p"
       modifier: "shift"

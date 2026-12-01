@@ -78,6 +78,7 @@ views/CustomMachine.rke.cattle.io.yaml
 views/CustomResourceDefinition.apiextensions.k8s.io.yaml
 views/DaemonSet.apps.kruise.io.yaml
 views/DaemonSet.apps.yaml
+views/DataVolume.cdi.kubevirt.io.yaml
 views/Deployment.apps.yaml
 views/DeviceClass.resource.k8s.io.yaml
 views/DevCluster.infrastructure.cluster.x-k8s.io.yaml

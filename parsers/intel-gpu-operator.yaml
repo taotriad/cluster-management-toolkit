@@ -2,7 +2,7 @@
 - name: "intel-base-operator"
   show_in_selector: false
   matchkeys:
-    - image_name: "/intel/intel-gpu-base-operator"
+    - image_regex: '^.*/intel-gpu-base-operator.*'
   parser_rules:
     - name: "glog"
     - name: "custom_line"

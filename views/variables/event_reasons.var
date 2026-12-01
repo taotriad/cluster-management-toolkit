@@ -2453,6 +2453,10 @@ SuccessfulCreateService:
   field_colors:
     - context: "main"
       type: "status_ok"
+SuccessfulDataVolumeCreate:
+  field_colors:
+    - context: "main"
+      type: "status_ok"
 SuccessfulDelete:
   field_colors:
     - context: "main"

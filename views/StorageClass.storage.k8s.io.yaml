@@ -43,7 +43,8 @@ infoview:
   infopad:
     row_indexes:
       Normal:
-        fields: ["is_default_class", "provisioner", "parameters",
+        fields: ["is_default_class", "is_default_virt_class",
+                 "provisioner", "parameters",
                  "allow_volume_expansion", "mount_options",
                  "reclaim_policy", "volume_binding_mode"]
     rows:
@@ -53,7 +54,7 @@ infoview:
         default: false
         type: "bool"
       is_default_class:
-        header: [["Is Default Class:", ["main", "infoheader"]]]
+        header: [["Is Default Storage Class:", ["main", "infoheader"]]]
         paths:
           - path: "metadata#annotations"
             pathtype: "substitution"
@@ -69,6 +70,27 @@ infoview:
               - "storageclass.kubernetes.io/is-default-class"
             when:
               - key: "storageclass.kubernetes.io/is-default-class"
+                eq: "false"
+            substitute: false
+        default: false
+        type: "bool"
+      is_default_virt_class:
+        header: [["Is Default Virtualization Storage Class:", ["main", "infoheader"]]]
+        paths:
+          - path: "metadata#annotations"
+            pathtype: "substitution"
+            subpaths:
+              - "storageclass.kubevirt.io/is-default-virt-class"
+            when:
+              - key: "storageclass.kubevirt.io/is-default-virt-class"
+                eq: "true"
+            substitute: true
+          - path: "metadata#annotations"
+            pathtype: "substitution"
+            subpaths:
+              - "storageclass.kubevirt.io/is-default-virt-class"
+            when:
+              - key: "storageclass.kubevirt.io/is-default-virt-class"
                 eq: "false"
             substitute: false
         default: false
