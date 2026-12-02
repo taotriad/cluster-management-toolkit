@@ -1,3 +1,77 @@
+{%- set statuses -%}
+CrashLoopBackOff:
+  field_colors:
+    - context: "main"
+      type: "status_not_ok"
+DataVolumeError:
+  field_colors:
+    - context: "main"
+      type: "status_not_ok"
+ErrorPvcNotFound:
+  field_colors:
+    - context: "main"
+      type: "status_not_ok"
+ErrorUnschedulable:
+  field_colors:
+    - context: "main"
+      type: "status_not_ok"
+ErrorVMStateInUse:
+  field_colors:
+    - context: "main"
+      type: "status_not_ok"
+ImagePullBackOff:
+  field_colors:
+    - context: "main"
+      type: "status_not_ok"
+Migrating:
+  field_colors:
+    - context: "main"
+      type: "status_pending"
+Paused:
+  field_colors:
+    - context: "main"
+      type: "status_pending"
+Provisioning:
+  field_colors:
+    - context: "main"
+      type: "status_pending"
+Running:
+  field_colors:
+    - context: "main"
+      type: "status_ok"
+Starting:
+  field_colors:
+    - context: "main"
+      type: "status_pending"
+Stopped:
+  field_colors:
+    - context: "main"
+      type: "status_done"
+Stopping:
+  field_colors:
+    - context: "main"
+      type: "status_pending"
+Terminating:
+  field_colors:
+    - context: "main"
+      type: "status_pending"
+Unknown:
+  field_colors:
+    - context: "main"
+      type: "status_unknown"
+WaitingForReceiver:
+  field_colors:
+    - context: "main"
+      type: "status_pending"
+WaitingForVolumeBinding:
+  field_colors:
+    - context: "main"
+      type: "status_pending"
+__default:
+  field_colors:
+    - context: "types"
+      type: "generic"
+{%- endset -%}
 ---
 kind: "VirtualMachine"
 api_family: "kubevirt.io"
@@ -26,34 +100,9 @@ listview:
       formatting:
         mapping:
           mappings:
-            CrashLoopBackOff:
-              field_colors:
-                - context: "main"
-                  type: "status_not_ok"
-            ErrorUnschedulable:
-              field_colors:
-                - context: "main"
-                  type: "status_not_ok"
-            Running:
-              field_colors:
-                - context: "main"
-                  type: "status_ok"
-            Starting:
-              field_colors:
-                - context: "main"
-                  type: "status_pending"
-            Stopped:
-              field_colors:
-                - context: "main"
-                  type: "status_done"
-            Stopping:
-              field_colors:
-                - context: "main"
-                  type: "status_pending"
-            __default:
-              field_colors:
-                - context: "types"
-                  type: "generic"
+            {%- for line in statuses.split("\n") %}
+            {{ line }}
+            {%- endfor %}
     vm_created:
       header: "VM Created:"
       path: "status#created"
@@ -136,34 +185,9 @@ infoview:
         formatting:
           mapping:
             mappings:
-              CrashLoopBackOff:
-                field_colors:
-                  - context: "main"
-                    type: "status_not_ok"
-              ErrorUnschedulable:
-                field_colors:
-                  - context: "main"
-                    type: "status_not_ok"
-              Running:
-                field_colors:
-                  - context: "main"
-                    type: "status_ok"
-              Starting:
-                field_colors:
-                  - context: "main"
-                    type: "status_pending"
-              Stopped:
-                field_colors:
-                  - context: "main"
-                    type: "status_done"
-              Stopping:
-                field_colors:
-                  - context: "main"
-                    type: "status_pending"
-              __default:
-                field_colors:
-                  - context: "types"
-                    type: "generic"
+              {%- for line in statuses.split("\n") %}
+              {{ line }}
+              {%- endfor %}
       vm_created:
         header: [["VM Created:", ["main", "infoheader"]]]
         path: "status#created"

@@ -75,7 +75,8 @@ infoview:
         default: false
         type: "bool"
       is_default_virt_class:
-        header: [["Is Default Virtualization Storage Class:", ["main", "infoheader"]]]
+        header: [["Is Default Virtualization Storage Class:",
+                  ["main", "infoheader"]]]
         paths:
           - path: "metadata#annotations"
             pathtype: "substitution"
