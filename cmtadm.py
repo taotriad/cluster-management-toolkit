@@ -5066,7 +5066,7 @@ def create_cluster(options: list[tuple[str, str]], args: list[str]) -> None:
         if nodes:
             state = "adding_nodes"
             control_plane_version = \
-                get_control_plane_version(controlplane=control_planes[0], k8s_distro=k8s_distro)
+                get_control_plane_version(controlplane=control_plane_list[0], k8s_distro=k8s_distro)
             installation_info = \
                 update_installation_info(cluster_name=cluster_name, state=state, phase=phase,
                                          version=control_plane_version)
