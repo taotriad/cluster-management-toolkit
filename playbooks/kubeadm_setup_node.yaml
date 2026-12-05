@@ -1,7 +1,7 @@
 ---
 # yamllint disable rule:line-length
 - name: "Setup Kubernetes node using kubeadm"
-  hosts: "selection:!nodes:!controlplane:!nas"
+  hosts: "selection:!controlplane:!nas"
   vars:
     metadata:
       description: "Setup Kubernetes node using kubeadm"
