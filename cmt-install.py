@@ -428,7 +428,7 @@ def install_software_suse(packages: dict | set, verbose: bool = False) -> None:
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("sudo", "path"),
+                        ANSIThemeStr("sudo", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -439,7 +439,7 @@ def install_software_suse(packages: dict | set, verbose: bool = False) -> None:
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("zypper", "path"),
+                        ANSIThemeStr("zypper", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -497,7 +497,7 @@ def install_software_fedora(packages: dict | set, verbose: bool = False) -> None
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("sudo", "path"),
+                        ANSIThemeStr("sudo", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -508,7 +508,7 @@ def install_software_fedora(packages: dict | set, verbose: bool = False) -> None
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("yum", "path"),
+                        ANSIThemeStr("yum", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -521,7 +521,7 @@ def install_software_fedora(packages: dict | set, verbose: bool = False) -> None
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Warning", "warning"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("rpmdev-vercmp", "path"),
+                        ANSIThemeStr("rpmdev-vercmp", "programname"),
                         ANSIThemeStr("; will not be able to compare package versions.",
                                      "default")], stderr=True)
 
@@ -583,7 +583,7 @@ def install_software_deb(packages: dict, verbose: bool = False) -> None:
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("sudo", "path"),
+                        ANSIThemeStr("sudo", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -594,7 +594,7 @@ def install_software_deb(packages: dict, verbose: bool = False) -> None:
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("apt-get", "path"),
+                        ANSIThemeStr("apt-get", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -609,7 +609,7 @@ def install_software_deb(packages: dict, verbose: bool = False) -> None:
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("apt-cache", "path"),
+                        ANSIThemeStr("apt-cache", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -620,7 +620,7 @@ def install_software_deb(packages: dict, verbose: bool = False) -> None:
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("dpkg", "path"),
+                        ANSIThemeStr("dpkg", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -731,7 +731,7 @@ def install_software_with_pip(packages: list[str],
     if not pip3_path:
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("pip3", "path"),
+                        ANSIThemeStr("pip3", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -774,7 +774,7 @@ def install_software_with_pip_fallback(packages: dict, pip_proxy: str = "",
         except FileNotFoundError:
             ansithemeprint([ANSIThemeStr("Critical", "critical"),
                             ANSIThemeStr(": Could not find ", "default"),
-                            ANSIThemeStr("apt-cache", "path"),
+                            ANSIThemeStr("apt-cache", "programname"),
                             ANSIThemeStr("; aborting.", "default")], stderr=True)
             sys.exit(errno.ENOENT)
 
@@ -809,7 +809,7 @@ def install_software_with_pip_fallback(packages: dict, pip_proxy: str = "",
         except FileNotFoundError:
             ansithemeprint([ANSIThemeStr("Critical", "critical"),
                             ANSIThemeStr(": Could not find ", "default"),
-                            ANSIThemeStr("zypper", "path"),
+                            ANSIThemeStr("zypper", "programname"),
                             ANSIThemeStr("; aborting.", "default")], stderr=True)
             sys.exit(errno.ENOENT)
 
@@ -845,7 +845,7 @@ def install_software_with_pip_fallback(packages: dict, pip_proxy: str = "",
         except FileNotFoundError:
             ansithemeprint([ANSIThemeStr("Critical", "critical"),
                             ANSIThemeStr(": Could not find ", "default"),
-                            ANSIThemeStr("yum", "path"),
+                            ANSIThemeStr("yum", "programname"),
                             ANSIThemeStr("; aborting.", "default")], stderr=True)
             sys.exit(errno.ENOENT)
 

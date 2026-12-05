@@ -7848,7 +7848,7 @@ def __restart_resource(kind: tuple[str, str], namespace: str, name: str) -> int:
         curses.endwin()
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("kubectl", "path"),
+                        ANSIThemeStr("kubectl", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -7906,7 +7906,7 @@ def __scale_replicas(**kwargs: Any) -> int:
         curses.endwin()
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("kubectl", "path"),
+                        ANSIThemeStr("kubectl", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -7925,7 +7925,7 @@ def __edit_resource(kind: tuple[str, str], namespace: str, name: str) -> tuple[i
         curses.endwin()
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("kubectl", "path"),
+                        ANSIThemeStr("kubectl", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -7966,7 +7966,7 @@ def perform_action_on_configuration(uip: UIProps, **kwargs: Any) -> Retval:
         curses.endwin()
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("kubectl", "path"),
+                        ANSIThemeStr("kubectl", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -8063,7 +8063,7 @@ def diff_resource_configuration(uip: UIProps, **kwargs: Any) -> Retval:
         curses.endwin()
         ansithemeprint([ANSIThemeStr("Critical", "critical"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("kubectl", "path"),
+                        ANSIThemeStr("kubectl", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -8746,7 +8746,7 @@ def ssh_to_host(**kwargs: Any) -> Retval:
         # and return here instead
         errmsg = [
             [("Could not find ", "default"),
-             ("ssh", "path"),
+             ("ssh", "programname"),
              (".", "default")],
         ]
         unformatted_msg, formatted_msg = ANSIThemeStr.format_error_msg(errmsg)

@@ -95,6 +95,9 @@ N/A
   has been adjusted; previously it would only work when run locally;
   now it will hopefully also work remotely, as long as the IP-address
   used for installation is the same as the address used by the API-server.
+* Add sanity checks during cluster creation; check that kubectl exists,
+  and optionally also git + helm (if they're used during workload deployment).
+  Ideally more sanity checks will be added later on.
 
 ### Changes to _cmtinv_ in v0.8.11
 

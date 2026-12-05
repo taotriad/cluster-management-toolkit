@@ -901,7 +901,7 @@ def __upgrade_cni(cni: str, upgradetype: str, context: str,
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Error", "error"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("kubectl", "path"),
+                        ANSIThemeStr("kubectl", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -1361,7 +1361,7 @@ def teardown_cni(options: list[tuple[str, str]], args: list[str]) -> None:
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Error", "error"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("kubectl", "path"),
+                        ANSIThemeStr("kubectl", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -2435,7 +2435,7 @@ def __task_setup_bash_completion(installation_info: dict, **kwargs: Any) -> None
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Error", "error"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("kubectl", "path"),
+                        ANSIThemeStr("kubectl", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -2873,7 +2873,7 @@ def __task_drain_control_planes(installation_info: dict, **kwargs: Any) -> None:
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Error", "error"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("kubectl", "path"),
+                        ANSIThemeStr("kubectl", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
@@ -4738,6 +4738,87 @@ def set_context(cluster_name: str, context_name: str) -> None:
         sys.exit(errno.ENOENT)
 
 
+# pylint: disable-next=too-many-branches
+def cluster_creation_sanity_checks(workloads: list[dict[str, Any]]) -> None:
+    """
+    Run cluster creation sanity checks;
+    if everything is fine this function returns, otherwise the program exits.
+
+        Parameters:
+            workloads (list[dict[str, Any]]): The list of workloads to deploy
+    """
+    ansithemeprint([ANSIThemeStr("\n• ", "separator"),
+                    ANSIThemeStr("Running sanity checks", "action")])
+
+    # Without kubectl we cannot do much of anything.
+    try:
+        kubectl_path = cmtio.secure_which(FilePath("/usr/bin/kubectl"),
+                                          fallback_allowlist=["/etc/alternatives"],
+                                          security_policy=SecurityPolicy.ALLOWLIST_RELAXED)
+    except FileNotFoundError:
+        kubectl_path = None
+
+    # Check whether helm and git is installed.
+    try:
+        helm_path = \
+            cmtio.secure_which(FilePath("/usr/bin/helm"),
+                               fallback_allowlist=["/etc/alternatives",
+                                                   "/usr/local/bin", f"{HOMEDIR}/bin"],
+                               security_policy=SecurityPolicy.ALLOWLIST_RELAXED)
+    except FileNotFoundError:
+        helm_path = None
+
+    try:
+        git_path = \
+            cmtio.secure_which(FilePath("/usr/bin/git"),
+                               fallback_allowlist=["/etc/alternatives", "/usr/lib/git",
+                                                   "/usr/local/bin", f"{HOMEDIR}/bin"],
+                               security_policy=SecurityPolicy.ALLOWLIST_RELAXED)
+    except FileNotFoundError:
+        git_path = None
+
+    # If there are workloads that use helm for installation, but helm isn't installed,
+    # or uses git, but git isn't installed, then we error out.
+    missing_helm: bool = False
+    missing_git: bool = False
+
+    if not helm_path or not git_path:
+        for workload in workloads:
+            if deep_get(workload, DictPath("skip"), False):
+                continue
+            for deployment in deep_get(workload, DictPath("deployments"), []):
+                if "git" in deployment and not git_path:
+                    missing_git = True
+                if "helm" in deployment and not helm_path:
+                    missing_helm = True
+
+    if kubectl_path is None:
+        ansithemeprint([ANSIThemeStr("Error", "error"),
+                        ANSIThemeStr(": Cluster creation requires ", "default"),
+                        ANSIThemeStr("kubectl", "programname"),
+                        ANSIThemeStr(", but it is not installed.", "default")], stderr=True)
+    if missing_git:
+        ansithemeprint([ANSIThemeStr("Error", "error"),
+                        ANSIThemeStr(": ", "default"),
+                        ANSIThemeStr("One or several workloads uses ", "default"),
+                        ANSIThemeStr("git", "programname"),
+                        ANSIThemeStr(", but it is not installed.", "default")], stderr=True)
+    if missing_helm:
+        ansithemeprint([ANSIThemeStr("Error", "error"),
+                        ANSIThemeStr(": ", "default"),
+                        ANSIThemeStr("One or several workloads uses ", "default"),
+                        ANSIThemeStr("helm", "programname"),
+                        ANSIThemeStr(", but it is not installed.", "default")], stderr=True)
+
+    if any((kubectl_path is None, missing_git, missing_helm)):
+        ansithemeprint([ANSIThemeStr("One or several sanity checks failed; aborting.", "error")],
+                       stderr=True)
+        sys.exit(errno.ENOENT)
+
+    # If we got here all the sanity checks were successful.
+    ansithemeprint([ANSIThemeStr("OK", "ok")])
+
+
 # pylint: disable-next=too-many-locals,too-many-branches,too-many-statements
 def create_cluster(options: list[tuple[str, str]], args: list[str]) -> None:
     """
@@ -4851,6 +4932,12 @@ def create_cluster(options: list[tuple[str, str]], args: list[str]) -> None:
                         ANSIThemeStr(f"{cluster_deployment_file}", "path"),
                         ANSIThemeStr(" is not supported; aborting.", "default")], stderr=True)
         sys.exit(errno.EINVAL)
+
+    # Run sanity checks.
+    # We want do do workload validation as soon as possible.
+    workloads = deep_get(cd, DictPath("workloads"), [])
+
+    cluster_creation_sanity_checks(workloads=workloads)
 
     # Fetch all configuration options.
     ssh_keys = deep_get(cd, DictPath("sshkeys"), [])
@@ -5331,7 +5418,6 @@ def create_cluster(options: list[tuple[str, str]], args: list[str]) -> None:
             update_installation_info(cluster_name=cluster_name, state=state, phase=phase)
 
     # Finally we attempt to deploy workloads.
-    workloads = deep_get(cd, DictPath("workloads"), [])
 
     # Path lookups; do these before any loops.
     try:
@@ -5341,7 +5427,7 @@ def create_cluster(options: list[tuple[str, str]], args: list[str]) -> None:
     except FileNotFoundError:
         ansithemeprint([ANSIThemeStr("Error", "error"),
                         ANSIThemeStr(": Could not find ", "default"),
-                        ANSIThemeStr("kubectl", "path"),
+                        ANSIThemeStr("kubectl", "programname"),
                         ANSIThemeStr("; aborting.", "default")], stderr=True)
         sys.exit(errno.ENOENT)
 
