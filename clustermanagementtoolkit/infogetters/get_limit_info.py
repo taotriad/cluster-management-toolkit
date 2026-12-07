@@ -40,8 +40,6 @@ def get_limit_info(**kwargs: Any) -> list[dict]:
             resources.add(item)
         for item in deep_get(limit, DictPath("max"), []):
             resources.add(item)
-        for item in deep_get(limit, DictPath("max"), []):
-            resources.add(item)
         for item in deep_get(limit, DictPath("maxLimitRequestRatio"), []):
             resources.add(item)
         ltype = deep_get(limit, DictPath("type"))

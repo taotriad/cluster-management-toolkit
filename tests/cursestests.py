@@ -1940,23 +1940,25 @@ def test_window_tee_hline(verbose: bool = False) -> tuple[str, bool]:
         # Indata format:
         # (y-position, start, end, formatting, expected_result, expected_exception)
         testdata: tuple[Any, ...] = (
-            # Without custom formatting
+            # Without custom formatting, with tees.
             (
-                0, 0, 5, None,
+                0, 0, 5, True,
+                None,
                 None,
                 None,
             ),
-            # With custom formatting
+            # With custom formatting, without tees.
             (
-                0, 0, 5, ThemeAttr("logo", "bright"),
+                0, 0, 5, False,
+                ThemeAttr("logo", "bright"),
                 None,
                 None,
             ),
         )
 
-        for ypos, start, end, formatting, expected_result, expected_exception in testdata:
+        for ypos, start, end, tee, formatting, expected_result, expected_exception in testdata:
             try:
-                tmp = fun(win, ypos, start, end, formatting)
+                tmp = fun(win, y=ypos, start=start, end=end, tee=tee, formatting=formatting)
                 if tmp != expected_result:
                     message = f"{fun.__name__}() did not yield expected result:\n" \
                               f"           result: {tmp}\n" \

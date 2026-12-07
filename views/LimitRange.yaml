@@ -37,21 +37,25 @@ infoview:
         path: "default_limit"
         type: "raw"
         formatter: "numerical"
+        align: "right"
       default_request:
         header: "Default Request:"
         path: "default_request"
         type: "raw"
         formatter: "numerical"
+        align: "right"
       lmax:
         header: "Max:"
         path: "lmax"
         type: "raw"
         formatter: "numerical"
+        align: "right"
       lmin:
         header: "Min:"
         path: "lmin"
         type: "raw"
         formatter: "numerical"
+        align: "right"
       ltype:
         header: "Type:"
         path: "ltype"
@@ -61,6 +65,7 @@ infoview:
         path: "max_lr_ratio"
         type: "raw"
         formatter: "numerical"
+        align: "right"
       name:
         header: "Name:"
         path: "name"

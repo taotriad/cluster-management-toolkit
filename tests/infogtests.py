@@ -1897,6 +1897,226 @@ def test_transform_list(verbose: bool = False) -> tuple[str, bool]:
     return message, result
 
 
+def test_get_auth_rule_info(verbose: bool = False) -> tuple[str, bool]:
+    message = ""
+    result = True
+
+    fun = infogetters.get_auth_rule_info
+
+    if result:
+        # Indata format:
+        # (obj, expected_result, expected_exception)
+        testdata: tuple = (
+            # Normal data.
+            (
+                # obj
+                {
+                    "spec": {
+                        "rules": [
+                            {
+                                "from": [
+                                    {
+                                        "source": {
+                                            "requestPrincipals": [
+                                                "*@example.com",
+                                            ],
+                                        },
+                                    },
+                                ],
+                                "to": [
+                                    {
+                                        "operation": {
+                                            "hosts": [
+                                                "example.com",
+                                                "*.example.com",
+                                            ],
+                                        },
+                                    },
+                                ],
+                            },
+                            {
+                                "from": [
+                                    {
+                                        "source": {
+                                            "requestPrincipals": [
+                                                "*@another.org",
+                                            ],
+                                        },
+                                    },
+                                ],
+                                "to": [
+                                    {
+                                        "operation": {
+                                            "hosts": [
+                                                ".another.org",
+                                                "*.another.org",
+                                            ],
+                                        },
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                },
+                # expected_result
+                [
+                    {
+                        "sources": [
+                            ("", "", "*@example.com", "", "", "", "", ""),
+                        ],
+                        "operations": [
+                            ("example.com,*.example.com", "", "", "", "", "", "", ""),
+                        ],
+                        "conditions": [],
+                    },
+                    {
+                        "sources": [
+                            ("", "", "*@another.org", "", "", "", "", ""),
+                        ],
+                        "operations": [
+                            (".another.org,*.another.org", "", "", "", "", "", "", ""),
+                        ],
+                        "conditions": [],
+                    },
+                ],
+                # expected_exception
+                None,
+            ),
+            # Conditional.
+            (
+                # obj
+                {
+                    "spec": {
+                        "rules": [
+                            {
+                                "from": [
+                                    {
+                                        "source": {
+                                            "principals": [
+                                                "cluster.local/ns/default/sa/sleep",
+                                            ],
+                                        },
+                                    },
+                                    {
+                                        "source": {
+                                            "namespaces": [
+                                                "test",
+                                            ],
+                                        },
+                                    },
+                                ],
+                                "to": [
+                                    {
+                                        "operation": {
+                                            "methods": [
+                                                "GET",
+                                            ],
+                                            "paths": [
+                                                "/info*",
+                                            ],
+                                        },
+                                    },
+                                    {
+                                        "operation": {
+                                            "methods": [
+                                                "POST",
+                                            ],
+                                            "paths": [
+                                                "/data",
+                                            ],
+                                        },
+                                    },
+                                ],
+                                "when": [
+                                    {
+                                        "key": "request.auth.claims[iss]",
+                                        "values": [
+                                            "https://accounts.google.com",
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                },
+                # expected_result
+                [
+                    {
+                        "sources": [
+                            ("cluster.local/ns/default/sa/sleep", "", "", "", "", "", "", ""),
+                            ("", "", "", "", "test", "", "", ""),
+                        ],
+                        "operations": [
+                            ("", "", "", "", "GET", "", "/info*", ""),
+                            ("", "", "", "", "POST", "", "/data", ""),
+                        ],
+                        "conditions": [
+                            ("request.auth.claims[iss]", "https://accounts.google.com",
+                             "request.auth.claims[iss]", ""),
+                        ],
+                    },
+                ],
+                # expected_exception
+                None,
+            ),
+            # Empty data.
+            (
+                # obj
+                {
+                    "spec": {
+                        "rules": [
+                            {
+                                "dummy": None,
+                            },
+                        ],
+                    },
+                },
+                # expected_result
+                [],
+                # expected_exception
+                None,
+            ),
+            # No data.
+            (
+                # obj
+                None,
+                # expected_result
+                [],
+                # expected_exception
+                None,
+            ),
+        )
+
+        for obj, expected_result, expected_exception in testdata:
+            try:
+                tmp = fun(_obj=obj)
+                if tmp != expected_result:
+                    message = f"{fun.__name__}() did not yield expected result:\n" \
+                              f"           result: {tmp}\n" \
+                              f"  expected result: {expected_result}"
+                    result = False
+                    break
+            except Exception as e:
+                if expected_exception is not None:
+                    if isinstance(e, expected_exception):
+                        pass
+                    else:
+                        message = f"{fun.__name__}() did not yield expected result:\n" \
+                                  f"        exception: {type(e)}\n" \
+                                  f"  expected result: {expected_result}\n" \
+                                  f"         expected: {expected_exception}"
+                        result = False
+                        break
+                else:
+                    message = f"{fun.__name__}() did not yield expected result:\n" \
+                              f"        exception: {type(e)}\n" \
+                              f"          message: {str(e)}\n" \
+                              f"  expected result: {expected_result}"
+                    result = False
+                    break
+    return message, result
+
+
 def test_get_key_value_info(verbose: bool = False) -> tuple[str, bool]:
     message = ""
     result = True
@@ -2036,6 +2256,146 @@ def test_get_key_value_info(verbose: bool = False) -> tuple[str, bool]:
                               f"          message: {str(e)}\n" \
                               f"         expected: {len(expected_result)}\n" \
                               f"{yaml_dump(expected_result, base_indent=17)}"
+                    result = False
+                    break
+    return message, result
+
+
+def test_get_limit_info(verbose: bool = False) -> tuple[str, bool]:
+    message = ""
+    result = True
+
+    fun = infogetters.get_limit_info
+
+    if result:
+        # Indata format:
+        # (obj, hard_path, used_path, expected_result, expected_exception)
+        testdata: tuple = (
+            # Default hard path, default used path.
+            (
+                # obj
+                {
+                    "spec": {
+                        "limits": [
+                            {
+                                "type": "Container",
+                                "default": {
+                                    "memory": "512Mi",
+                                },
+                                "defaultRequest": {
+                                    "memory": "256Mi",
+                                },
+                            },
+                        ],
+                    },
+                },
+                # expected_result
+                [
+                    {
+                        "name": "memory",
+                        "ref": {
+                            "type": "Container",
+                            "default": {
+                                "memory": "512Mi",
+                            },
+                            "defaultRequest": {
+                                "memory": "256Mi",
+                            },
+                        },
+                        "ltype": "Container",
+                        "lmin": "-",
+                        "lmax": "-",
+                        "default_request": "256Mi",
+                        "default_limit": "512Mi",
+                        "max_lr_ratio": "-",
+                    },
+                ],
+                # expected_exception
+                None,
+            ),
+            # Default hard path, default used path.
+            (
+                # obj
+                {
+                    "spec": {
+                        "limits": [
+                            {
+                                "type": "Container",
+                                "max": {
+                                    "cpu": "4",
+                                },
+                                "maxLimitRequestRatio": {
+                                    "cpu": "4",
+                                },
+                                "min": {
+                                    "cpu": "100m",
+                                },
+                            },
+                        ],
+                    },
+                },
+                # expected_result
+                [
+                    {
+                        "name": "cpu",
+                        "ref": {
+                            "type": "Container",
+                            "max": {
+                                "cpu": "4",
+                            },
+                            "maxLimitRequestRatio": {
+                                "cpu": "4",
+                            },
+                            "min": {
+                                "cpu": "100m",
+                            },
+                        },
+                        "ltype": "Container",
+                        "lmin": "100m",
+                        "lmax": "4",
+                        "default_request": "-",
+                        "default_limit": "-",
+                        "max_lr_ratio": "4",
+                    },
+                ],
+                # expected_exception
+                None,
+            ),
+            # obj = None, Default hard path, default used path.
+            (
+                # obj
+                None,
+                # expected_result
+                [],
+                # expected_exception
+                None,
+            ),
+        )
+
+        for obj, expected_result, expected_exception in testdata:
+            try:
+                tmp = fun(_obj=obj)
+                if tmp != expected_result:
+                    message = f"{fun.__name__}() did not yield expected result:\n" \
+                              f"           result: {tmp}\n" \
+                              f"  expected result: {expected_result}"
+                    result = False
+                    break
+            except Exception as e:
+                if expected_exception is not None:
+                    if isinstance(e, expected_exception):
+                        pass
+                    else:
+                        message = f"{fun.__name__}() did not yield expected result:\n" \
+                                  f"           result: {tmp}\n" \
+                                  f"  expected result: {expected_result}\n" \
+                                  f"         expected: {expected_exception}"
+                        result = False
+                        break
+                else:
+                    message = f"{fun.__name__}() did not yield expected result:\n" \
+                              f"           result: {tmp}\n" \
+                              f"  expected result: {expected_result}"
                     result = False
                     break
     return message, result
@@ -3976,6 +4336,110 @@ def test_get_promrules_info(verbose: bool = False) -> tuple[str, bool]:
     return message, result
 
 
+def test_get_rq_item_info(verbose: bool = False) -> tuple[str, bool]:
+    message = ""
+    result = True
+
+    fun = infogetters.get_rq_item_info
+
+    if result:
+        # Indata format:
+        # (obj, hard_path, used_path, expected_result, expected_exception)
+        testdata: tuple = (
+            # Default hard path, default used path.
+            (
+                # obj
+                {
+                    "spec": {
+                        "hard": {
+                            "cpu": "1k",
+                            "memory": "200Gi",
+                            "pods": "10",
+                        },
+                    },
+                    "status": {
+                        "used": {
+                            "cpu": "0",
+                            "memory": "0",
+                            "pods": "0",
+                        },
+                    },
+                },
+                # hard_path
+                None,
+                # used_path
+                None,
+                # expected_result
+                [
+                    {
+                        "resource": "cpu",
+                        "used": 0,
+                        "hard": "1k"
+                    },
+                    {
+                        "resource": "memory",
+                        "used": 0,
+                        "hard": "200Gi"
+                    },
+                    {
+                        "resource": "pods",
+                        "used": 0,
+                        "hard": "10"
+                    }
+                ],
+                # expected_exception
+                None,
+            ),
+            # obj = None, Default hard path, default used path.
+            (
+                # obj
+                None,
+                # hard_path
+                None,
+                # used_path
+                None,
+                # expected_result
+                [],
+                # expected_exception
+                None,
+            ),
+        )
+
+        for obj, hard_path, used_path, expected_result, expected_exception in testdata:
+            try:
+                tmp = fun(_obj=obj, hard_path=hard_path, used_path=used_path)
+                if tmp != expected_result:
+                    message = f"{fun.__name__}() did not yield expected result:\n" \
+                              f"        hard_path: {hard_path}\n" \
+                              f"        used_path: {used_path}\n" \
+                              f"           result: {tmp}\n" \
+                              f"  expected result: {expected_result}"
+                    result = False
+                    break
+            except Exception as e:
+                if expected_exception is not None:
+                    if isinstance(e, expected_exception):
+                        pass
+                    else:
+                        message = f"{fun.__name__}() did not yield expected result:\n" \
+                                  f"        hard_path: {hard_path}\n" \
+                                  f"        used_path: {used_path}\n" \
+                                  f"           result: {tmp}\n" \
+                                  f"  expected result: {expected_result}\n" \
+                                  f"         expected: {expected_exception}"
+                        result = False
+                        break
+                else:
+                    message = f"{fun.__name__}() did not yield expected result:\n" \
+                              f"        hard_path: {hard_path}\n" \
+                              f"        used_path: {used_path}\n" \
+                              f"           result: {tmp}\n" \
+                              f"  expected result: {expected_result}"
+                    result = False
+                    break
+    return message, result
+
+
 def test_get_subsets_info(verbose: bool = False) -> tuple[str, bool]:
     message = ""
     result = True
@@ -4643,8 +5107,16 @@ tests: dict[tuple[str, ...], dict[str, Any]] = {
         "callable": test_format_controller,
         "result": None,
     },
+    ("get_auth_rule_info()",): {
+        "callable": test_get_auth_rule_info,
+        "result": None,
+    },
     ("get_key_value_info()",): {
         "callable": test_get_key_value_info,
+        "result": None,
+    },
+    ("get_limit_info()",): {
+        "callable": test_get_limit_info,
         "result": None,
     },
     ("get_obj_dictlist()",): {
@@ -4673,6 +5145,10 @@ tests: dict[tuple[str, ...], dict[str, Any]] = {
     },
     ("get_promrules_info()",): {
         "callable": test_get_promrules_info,
+        "result": None,
+    },
+    ("get_rq_item_info()",): {
+        "callable": test_get_rq_item_info,
         "result": None,
     },
     ("get_subsets_info()",): {
