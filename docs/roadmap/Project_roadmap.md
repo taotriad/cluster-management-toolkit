@@ -60,20 +60,25 @@ tests have been added for the moved code.
     * [x] Release __CMT__ v0.8.9.
           v0.8.9 is released early to make up for the fact that v0.8.8 wasn't
           was not versioned properly. Also it finally fixes the flickering.
-    * [x] Distribute as:
-        * [x] Source code.
 
 ## Q4.1 roadmap
 
 * _General_:
-    * [ ] Release __CMT__ v0.8.10.
+    * [x] Release __CMT__ v0.8.10.
     * [x] tests: Achieve 55% test coverage for `clustermanagementtoolkit/*.py`.
     * [x] views: Templetise as much as possible, both to decrease future workloads,
           but also to standardise look and feel.
-    * [ ] Distribute as:
-        * [ ] Source code.
 
 ## Q4.2 roadmap
+
+* _General_:
+    * [ ] Release __CMT__ v0.8.11.
+    * [ ] tests: Achieve 60% test coverage for `clustermanagementtoolkit/*.py`.
+    * [x] Refactor clustermanagementtoolkit/*.py into individual modules.
+
+## Early 2027 roadmap
+
+## Q1 roadmap
 
 * _General_:
     * [ ] Release __CMT__ v0.9.0.
@@ -102,8 +107,6 @@ tests have been added for the moved code.
       information (severity, etc.) is conveyed through other means.
     * [ ] Provide a high-contrast theme.
 
-## Backlog
-
 * _Project_:
     * [ ] Get more contributors to ensure that we can meet the basic criteria for OpenSSF
       Best practices. Currently we are gated by the fact that the bus factor is too low,
@@ -111,6 +114,9 @@ tests have been added for the moved code.
     * [ ] Write all documentation needed to meet silver criteria for OpenSSF Best Practices.
       Note that several of the requirements for silver and gold criteria make meeting
       all criteria unlikely, but we should still do our best.
+
+## Backlog
+
 * _General_:
     * [ ] General refactoring: Start working on turning _cmu_ into a generic UI framework
       that takes YAML files that describe list, info, and data (logpad) views.
