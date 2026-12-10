@@ -1,6 +1,8 @@
 ---
 - name: "kubevirt"
   show_in_selector: false
+  # Note: the SUSE KubeVirt images do not have kubevirt in their names;
+  # to avoid it matching with Virtink.
   matchkeys:
     - image_name: "/kubevirt/virt-api"
     - image_name: "/kubevirt/virt-controller"
@@ -9,13 +11,15 @@
     - image_name: "/kubevirt/virt-launcher"
     - image_name: "/kubevirt/virt-operator"
     - image_name: "/kubevirt/virt-template-controller"
-    - image_regex: ".*virt-api"
+    - image_regex: ".*suse.*/virt-api"
       container_name: "virt-api"
-    - image_regex: ".*virt-controller"
+    - image_regex: ".*suse.*/virt-controller"
       container_name: "virt-controller"
-    - image_regex: ".*virt-handler"
+    - image_regex: ".*suse.*/virt-exportproxy"
+      container_name: "exportproxy"
+    - image_regex: ".*suse.*/virt-handler"
       container_name: "virt-handler"
-    - image_regex: ".*virt-operator"
+    - image_regex: ".*suse.*/virt-operator"
       container_name: "virt-operator"
   parser_rules:
     - name: "ts_8601"
