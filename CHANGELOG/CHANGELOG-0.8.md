@@ -63,7 +63,12 @@ secrets, etc.
 
 ## Urgent Upgrade Notes for v0.8.11
 
-N/A
+* Upstream `orjson` has unpatched criticial security vulnerabilities.
+  While all JSON data that is serialised by CMT is considered trusted
+  (data from the control plane), it has been decided that since upstream
+  does not seem to be concerned about security issues in the `orjson` code-base
+  it is better to migrate away from its use before we end up relying on it
+  in ways that might exposure CMT to security issues.
 
 ## Deprecations in v0.8.11
 
@@ -162,7 +167,6 @@ No known regressions, but the large amount of refactoring may have introduced is
 | cryptography   |                 | openSUSE, unsupported distros           |
 | jinja2         | 3.1.6           | openSUSE/SLES/RHEL, unsupported distros |
 | natsort        | 8.0.2           | openSUSE/SLES/RHEL, unsupported distros |
-| orjson         | 3.11.7          | openSUSE/SLES/RHEL, unsupported distros |
 | paramiko       |                 | openSUSE/SLES/RHEL, unsupported distros |
 | pygments       | 2.20.0          | OpenSUSE/SLES/RHEL, unsupported distros |
 | PyYAML         | 6.0             | Unsupported distros                     |
@@ -191,7 +195,6 @@ No known regressions, but the large amount of refactoring may have introduced is
 | python3-ruyaml                | Debian/Ubuntu [2]  |
 | python3-ruamel.yaml           | Debian/Ubuntu [2]  |
 | python3-ruamel-yaml           | RHEL/SUSE          |
-| python3-orjson                | Debian/Ubuntu      |
 | python3-ujson                 | Debian/Ubuntu      |
 | python3-urllib3               | Debian/Ubuntu/RHEL |
 | python3-validators            | Debian/Ubuntu      |

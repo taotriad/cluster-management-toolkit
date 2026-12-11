@@ -18,7 +18,6 @@ purpose of just adding macOS support.
 * `python3-ansible-runner` (>= 2.1.4)
 * `python3-jinja2` (>= 3.1.6)
 * `python3-natsort` (>= 8.0.2)
-* `python3-orjson` (>= 3.11.7; not a strict necessity, just a nice performance improvement when reading JSON data)
 * `python3-prctl` (not a strict necessity, recommended for cleaner ps output)
 * `python3-ruyaml` _or_ `python3-ruamel.yaml` (ruyaml seems to be more actively maintained, but either is fine)
 * `python3-setuptools` (>= 83.0.0; this is not a direct dependency, this is to ensure that a security issue in ansible-runner is fixed)
