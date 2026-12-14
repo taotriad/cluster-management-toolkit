@@ -333,28 +333,28 @@ def show_configuration(hosts: list[str], cri: str | None = None) -> None:
         ansithemeprint([ANSIThemeStr("                 CRI: ", "action"),
                         ANSIThemeStr(f"{cri}", "programname")])
     ansithemeprint([ANSIThemeStr("          HTTP Proxy: ", "action"),
-                    __format_none(http_proxy, "url"),
+                    __format_none(http_proxy, "uri"),
                     ANSIThemeStr(" (", "default"),
                     ANSIThemeStr(f"{CMT_CONFIG_FILE}", "path"),
                     ANSIThemeStr(")", "default")])
     ansithemeprint([ANSIThemeStr("          HTTP Proxy: ", "action"),
-                    __format_none(http_proxy_env, "url"),
+                    __format_none(http_proxy_env, "uri"),
                     ANSIThemeStr(" (Environment)", "default")])
     ansithemeprint([ANSIThemeStr("         HTTPS Proxy: ", "action"),
-                    __format_none(https_proxy, "url"),
+                    __format_none(https_proxy, "uri"),
                     ANSIThemeStr(" (", "default"),
                     ANSIThemeStr(f"{CMT_CONFIG_FILE}", "path"),
                     ANSIThemeStr(")", "default")])
     ansithemeprint([ANSIThemeStr("         HTTPS Proxy: ", "action"),
-                    __format_none(https_proxy_env, "url"),
+                    __format_none(https_proxy_env, "uri"),
                     ANSIThemeStr(" (Environment)", "default")])
     ansithemeprint([ANSIThemeStr("            No Proxy: ", "action"),
-                    __format_none(no_proxy, "url"),
+                    __format_none(no_proxy, "uri"),
                     ANSIThemeStr(" (", "default"),
                     ANSIThemeStr(f"{CMT_CONFIG_FILE}", "path"),
                     ANSIThemeStr(")", "default")])
     ansithemeprint([ANSIThemeStr("            No Proxy: ", "action"),
-                    __format_none(no_proxy_env, "url"),
+                    __format_none(no_proxy_env, "uri"),
                     ANSIThemeStr(" (Environment)", "default")])
 
     ansithemeprint([ANSIThemeStr("", "default")])
