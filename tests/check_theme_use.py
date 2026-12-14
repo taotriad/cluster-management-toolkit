@@ -28,6 +28,7 @@ For usage, see:
 theme: dict = {}
 themepath = ""
 path = ""
+quiet = False
 verbose = False
 
 
@@ -60,13 +61,14 @@ class FindVisits(ast.NodeVisitor):
         if call_func == "ANSIThemeStr":
             if len(node.args) != 2:
                 if len(node.keywords) + len(node.args) == 2:
-                    ansithemeprint([ANSIThemeStr("Note", "note"),
-                                    ANSIThemeStr(": ", "default"),
-                                    ANSIThemeStr(f"{path}", "path"),
-                                    ANSIThemeStr(":", "default"),
-                                    ANSIThemeStr(f"{node.lineno}", "emphasis"),
-                                    ANSIThemeStr(": The checker currently does not support "
-                                                 "keyword arguments", "default")])
+                    if not quiet:
+                        ansithemeprint([ANSIThemeStr("Note", "note"),
+                                        ANSIThemeStr(": ", "default"),
+                                        ANSIThemeStr(f"{path}", "path"),
+                                        ANSIThemeStr(":", "default"),
+                                        ANSIThemeStr(f"{node.lineno}", "emphasis"),
+                                        ANSIThemeStr(": The checker currently does not support "
+                                                     "keyword arguments", "default")])
                     self.result[call_func].append({
                         "ref": "N/A",
                         "file": path,
@@ -92,13 +94,14 @@ class FindVisits(ast.NodeVisitor):
                         "result": "ERROR: too few arguments",
                     })
             elif not hasattr(node.args[1], "value") or not isinstance(node.args[1], ast.Constant):
-                ansithemeprint([ANSIThemeStr("Note", "note"),
-                                ANSIThemeStr(": ", "default"),
-                                ANSIThemeStr(f"{path}", "path"),
-                                ANSIThemeStr(":", "default"),
-                                ANSIThemeStr(f"{node.lineno}", "emphasis"),
-                                ANSIThemeStr(f": Use of {call_func} "
-                                             "cannot be verified by the checker", "default")])
+                if not quiet:
+                    ansithemeprint([ANSIThemeStr("Note", "note"),
+                                    ANSIThemeStr(": ", "default"),
+                                    ANSIThemeStr(f"{path}", "path"),
+                                    ANSIThemeStr(":", "default"),
+                                    ANSIThemeStr(f"{node.lineno}", "emphasis"),
+                                    ANSIThemeStr(f": Use of {call_func} "
+                                                 "cannot be verified by the checker", "default")])
                 self.result[call_func].append({
                     "ref": "N/A",
                     "file": path,
@@ -148,13 +151,14 @@ class FindVisits(ast.NodeVisitor):
         elif call_func in ("ThemeAttr", "ThemeRef"):
             if len(node.args) != 2:
                 if 2 <= len(node.keywords) + len(node.args) <= 3:
-                    ansithemeprint([ANSIThemeStr("Note", "note"),
-                                    ANSIThemeStr(": ", "default"),
-                                    ANSIThemeStr(f"{path}", "path"),
-                                    ANSIThemeStr(":", "default"),
-                                    ANSIThemeStr(f"{node.lineno}", "emphasis"),
-                                    ANSIThemeStr(": The checker currently does not support "
-                                                 "keyword arguments", "default")])
+                    if not quiet:
+                        ansithemeprint([ANSIThemeStr("Note", "note"),
+                                        ANSIThemeStr(": ", "default"),
+                                        ANSIThemeStr(f"{path}", "path"),
+                                        ANSIThemeStr(":", "default"),
+                                        ANSIThemeStr(f"{node.lineno}", "emphasis"),
+                                        ANSIThemeStr(": The checker currently does not support "
+                                                     "keyword arguments", "default")])
                     self.result[call_func].append({
                         "ref": "N/A",
                         "file": path,
@@ -183,13 +187,14 @@ class FindVisits(ast.NodeVisitor):
                     or not hasattr(node.args[1], "value") \
                     or not isinstance(node.args[0], ast.Constant) \
                     or not isinstance(node.args[1], ast.Constant):
-                ansithemeprint([ANSIThemeStr("Note", "note"),
-                               ANSIThemeStr(": ", "default"),
-                               ANSIThemeStr(f"{path}", "path"),
-                               ANSIThemeStr(":", "default"),
-                               ANSIThemeStr(f"{node.lineno}", "emphasis"),
-                               ANSIThemeStr(f": Use of {call_func} cannot be verified "
-                                            "by the checker", "default")])
+                if not quiet:
+                    ansithemeprint([ANSIThemeStr("Note", "note"),
+                                   ANSIThemeStr(": ", "default"),
+                                   ANSIThemeStr(f"{path}", "path"),
+                                   ANSIThemeStr(":", "default"),
+                                   ANSIThemeStr(f"{node.lineno}", "emphasis"),
+                                   ANSIThemeStr(f": Use of {call_func} cannot be verified "
+                                                "by the checker", "default")])
                 self.result[call_func].append({
                     "ref": "N/A",
                     "file": path,
@@ -258,21 +263,34 @@ def main() -> int:
     global themepath
     global theme
     global path
+    global verbose
+    global quiet
 
     init_ansithemeprint(themefile=None)
 
     if len(sys.argv) == 2 and sys.argv[1] in ("--help", "help"):
         return usage()
 
-    if len(sys.argv) < 3:
+    argstart = 1
+
+    for arg in sys.argv[argstart:]:
+        if arg == "--verbose":
+            verbose = True
+        elif arg == "--quiet":
+            quiet = True
+        else:
+            break
+        argstart += 1
+
+    if len(sys.argv) - argstart < 2:
         ansithemeprint([ANSIThemeStr("check_theme_use", "programname"),
                         ANSIThemeStr(": Program requires at least two arguments; ", "default"),
                         ANSIThemeStr("THEMEPATH PYPATH", "argument"),
                         ANSIThemeStr("...", "separator")], stderr=True)
         sys.exit(errno.EINVAL)
 
-    themepath = sys.argv[1]
-    paths = sys.argv[2:]
+    themepath = sys.argv[argstart]
+    paths = sys.argv[argstart + 1:]
 
     try:
         with open(themepath, encoding="utf-8") as f:

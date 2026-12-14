@@ -150,7 +150,7 @@ PYLINT_ENABLE := useless-suppression
 MYPY_FLAGS := --follow-imports silent --explicit-package-bases --disallow-untyped-calls --disallow-untyped-defs --disallow-incomplete-defs --check-untyped-defs --disallow-untyped-decorators --warn-redundant-casts --warn-unused-ignores
 
 code-checks: ruff flake8 mypy pylint
-checks: ruff bandit regexploit jsonlint yamllint validate_playbooks validate_yaml check_helptexts semgrep
+checks: ruff bandit regexploit jsonlint yamllint validate_playbooks validate_yaml check_theme_use check_helptexts semgrep
 
 tests: coverage
 
@@ -597,10 +597,14 @@ setup_tests:
 
 check_theme_use: setup_tests
 	@printf -- "\n\nRunning check_theme_use to check that all verifiable uses of ThemeStr and ANSIThemeStr are valid\n\n"; \
+	pythonlibs=""; \
+	for lib in $(python_libraries); do \
+		pythonlibs="$${pythonlibs} $${lib}/*.py" ;\
+	done ;\
 	for theme in themes/*.yaml; do \
 		printf -- "\nChecking against theme file $$theme:\n" ;\
 		printf -- "---\n" ;\
-		./tests/check_theme_use.py $$theme $(python_executables_py) clustermanagementtoolkit/*.py ;\
+		PYTHONPATH=. ./tests/check_theme_use.py --quiet $$theme $(python_executables_py) $${pythonlibs} ;\
 	done
 
 # This target removes all files that are built from templates, to ensure they don't get committed to the repo by mistake.
