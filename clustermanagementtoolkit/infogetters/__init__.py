@@ -36,7 +36,6 @@ from clustermanagementtoolkit.infogetters.get_pod_info import get_pod_info
 from clustermanagementtoolkit.infogetters.get_promrules_info import get_promrules_info
 from clustermanagementtoolkit.infogetters.get_rq_item_info import get_rq_item_info
 from clustermanagementtoolkit.infogetters.get_sas_info import get_sas_info
-from clustermanagementtoolkit.infogetters.get_strategy_info import get_strategy_info
 from clustermanagementtoolkit.infogetters.get_subsets_info import get_subsets_info
 from clustermanagementtoolkit.infogetters.get_task_log import get_task_log
 from clustermanagementtoolkit.infogetters.get_themearrays import get_themearrays
@@ -78,7 +77,6 @@ __all__ = [
     "get_promrules_info",
     "get_rq_item_info",
     "get_sas_info",
-    "get_strategy_info",
     "get_subsets_info",
     "get_task_log",
     "get_themearrays",

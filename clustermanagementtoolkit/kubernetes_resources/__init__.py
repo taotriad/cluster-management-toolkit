@@ -9028,11 +9028,6 @@ kubernetes_resources: dict[tuple[str, str], dict[str, list[str] | str | bool]] =
         "api": "secretrequests",
         "namespaced": False,
     },
-    # telemetry.intel.com
-    ("TASPolicy", "telemetry.intel.com"): {
-        "api_paths": ["apis/telemetry.intel.com/v1alpha1/"],
-        "api": "taspolicies",
-    },
     # telemetry.istio.io
     ("Telemetry", "telemetry.istio.io"): {
         "api_paths": ["apis/telemetry.istio.io/v1/",
@@ -9524,7 +9519,6 @@ kubernetes_resource_types: dict[tuple[str, str], str] = {
     ("ServiceAccount", ""): "[service_account]",
     ("ServiceEntry", ""): "[service_entry]",
     ("StatefulSet", "apps"): "[controller]",
-    ("TASPolicy", "telemetry.intel.com"): "[scheduling_policy]",
     ("TFJob", "kubeflow.org"): "[controller]",
     ("ValidatingWebhookConfiguration", "admissionregistration.k8s.io"): "[webhook_configuration]",
     ("VulnerabilityReport", "aquasecurity.github.io"): "[report]",

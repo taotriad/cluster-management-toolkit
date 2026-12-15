@@ -72,6 +72,9 @@ secrets, etc.
 
 ## Deprecations in v0.8.11
 
+* The `telemetry.intel.com` Kubernetes API was deprecated by Intel in 2025;
+  since it had no wider community uptake, and is unmaintained upstream,
+  support for it has been removed.
 * The `kiosk.sh` Kubernetes API was deprecated in CMT v0.8.8, and will be removed in _v0.9.0_.
 * _cmtadm_ `ClusterDeployment` template API-versions v1alpha1 through v1alpha4 were
   deprecated in CMT v0.8.11 and will be removed in _v0.9.0_.

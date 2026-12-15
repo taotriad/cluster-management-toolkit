@@ -2395,7 +2395,6 @@
                                 "get_promrules_info",
                                 "get_rq_item_info",
                                 "get_sas_info",
-                                "get_strategy_info",
                                 "get_subsets_info"
                             ]
                         },
@@ -3061,21 +3060,6 @@
                                 "properties": {
                                     "infogetter_args": {
                                         "description": "Arguments to pass to get_sas_info()",
-                                        "type": "object",
-                                        "properties": {},
-                                        "additionalProperties": false
-                                    }
-                                }
-                            }
-                        }, {
-                            "if": {
-                                "properties": {
-                                    "infogetter": { "const": "get_strategy_info" }
-                                }
-                            }, "then": {
-                                "properties": {
-                                    "infogetter_args": {
-                                        "description": "Arguments to pass to get_strategy_info()",
                                         "type": "object",
                                         "properties": {},
                                         "additionalProperties": false
