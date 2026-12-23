@@ -49,13 +49,15 @@ def format_key_value(key: str, value: str,
 
     separator = [ThemeRef("separators", "keyvalue_log")]
     if key in error_keys:
-        tmp = [ThemeStr(f"{key}", ThemeAttr("types", "key_error"))] \
-            + separator \
-            + [ThemeStr(f"{value}", value_format)]
+        tmp = [ThemeStr(f"{key}", ThemeAttr("types", "key_error"))]
+        if value is not None:
+            tmp += separator \
+                + [ThemeStr(f"{value}", value_format)]
     elif force_severity:
-        tmp = [ThemeStr(f"{key}", ThemeAttr("types", "key"))] \
-            + separator \
-            + [ThemeStr(f"{value}", value_format)]
+        tmp = [ThemeStr(f"{key}", ThemeAttr("types", "key"))]
+        if value is not None:
+            tmp += separator \
+                + [ThemeStr(f"{value}", value_format)]
     else:
         tmp = [ThemeStr(f"{key}", ThemeAttr("types", "key"))]
         if value is not None:

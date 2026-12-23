@@ -43,7 +43,7 @@ infoview:
         path: "apiServerID"
         type: "str"
       encoding_version:
-        header: "Encodiing Version"
+        header: "Encoding Version:"
         path: "encodingVersion"
         type: "str"
         formatter: "version"

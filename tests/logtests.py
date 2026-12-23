@@ -2518,6 +2518,259 @@ def test_sysctl(verbose: bool = False) -> tuple[str, bool]:
 
 
 # pylint: disable-next=unused-argument
+def test_key_value(verbose: bool = False) -> tuple[str, bool]:
+    message = ""
+    result = True
+
+    fun = logparsers.key_value
+
+    if result:
+        testdata: tuple[Any, ...] = (
+            # key=value
+            (
+                # message
+                "foo=bar",
+                # kwargs
+                {},
+                # expected_result
+                [
+                    ThemeStr("foo", ThemeAttr("types", "key"), False),
+                    ThemeRef("separators", "keyvalue_log", False),
+                    ThemeStr("bar", ThemeAttr("logview", "severity_info"), False),
+                ],
+                # expected_remnants
+                [],
+                # expected_exception
+                None,
+            ),
+            # key=value barekey; allow_bare_keys not specified,
+            (
+                # message
+                "foo=bar barekey",
+                # kwargs
+                {},
+                # expected_result
+                "foo=bar barekey",
+                # expected_remnants
+                [],
+                # expected_exception
+                None,
+            ),
+            # key=value barekey; allow_bare_keys=uppercase
+            (
+                # message
+                "foo=bar barekey",
+                # kwargs
+                {
+                    "options": {
+                        "allow_bare_keys": "uppercase",
+                    },
+                },
+                # expected_result
+                "foo=bar barekey",
+                # expected_remnants
+                [],
+                # expected_exception
+                None,
+            ),
+            # key=value barekey; allow_bare_keys=capitalize
+            (
+                # message
+                "foo=bar barekey",
+                # kwargs
+                {
+                    "options": {
+                        "allow_bare_keys": "capitalize",
+                    },
+                },
+                # expected_result
+                "foo=bar barekey",
+                # expected_remnants
+                [],
+                # expected_exception
+                None,
+            ),
+            # key=value barekey; allow_bare_keys=lowercase
+            (
+                # message
+                "foo=bar barekey",
+                # kwargs
+                {
+                    "options": {
+                        "allow_bare_keys": "lowercase",
+                    },
+                },
+                # expected_result
+                [
+                    ThemeStr("foo", ThemeAttr("types", "key"), False),
+                    ThemeRef("separators", "keyvalue_log", False),
+                    ThemeStr("bar", ThemeAttr("logview", "severity_info"), False),
+                ],
+                # expected_remnants
+                [
+                    ([ThemeStr("barekey", ThemeAttr("types", "key"), False)], LogLevel.INFO),
+                ],
+                # expected_exception
+                None,
+            ),
+        )
+
+        for indata, kwargs, expected_result, expected_remnants, expected_exception in testdata:
+            try:
+                _facility, _severity, themearray, remnants = fun(indata, **kwargs)
+                if themearray != expected_result or remnants != expected_remnants:
+                    message = f"{fun.__name__}() did not yield expected result:\n" \
+                              f"            input: {indata}\n" \
+                              f"           kwargs: {kwargs}\n" \
+                              f"           output: {themearray}\n" \
+                              f"         remnants: {remnants}\n" \
+                              f"         expected: {expected_result}\n" \
+                              f"expected remnants: {expected_remnants}"
+                    result = False
+            except Exception as e:  # pylint: disable=broad-except
+                if expected_exception is not None:
+                    if isinstance(e, expected_exception):
+                        pass
+                    else:
+                        message = f"{fun.__name__}() did not yield expected result:\n" \
+                                  f"          input: {indata}" \
+                                  f"         kwargs: {kwargs}\n" \
+                                  f"      exception: {type(e)}\n" \
+                                  f"       expected: {expected_exception}"
+                        result = False
+                else:
+                    message = f"{fun.__name__}() did not yield expected result:\n" \
+                              f"          input: {indata}\n" \
+                              f"         kwargs: {kwargs}\n" \
+                              f"      exception: {type(e)}\n" \
+                              f"       expected: {expected_result}\n" \
+                              f"expected remnants: {expected_remnants}"
+                    result = False
+
+    return message, result
+
+
+# pylint: disable-next=unused-argument
+def test_key_value_with_leading_message(verbose: bool = False) -> tuple[str, bool]:
+    message = ""
+    result = True
+
+    fun = logparsers.key_value_with_leading_message
+
+    if result:
+        testdata: tuple[Any, ...] = (
+            # Event occurred
+            (
+                # message
+                '"Event occurred" object="" fieldPath="" kind="ServiceCIDR" '
+                'apiVersion="networking.k8s.io/v1" type="Warning" '
+                'reason="KubernetesDefaultServiceCIDRError" '
+                'message="The default ServiceCIDR can not be created"',
+                # kwargs
+                {
+                    "options": {},
+                },
+                # expected_result
+                '"Event occurred"',
+                # expected_remnants
+                [
+                    (
+                        [ThemeStr('object', ThemeAttr('types', 'key'), False),
+                         ThemeRef('separators', 'keyvalue_log', False),
+                         ThemeStr('""', ThemeAttr('logview', 'severity_info'), False)],
+                        LogLevel.INFO),
+                    (
+                        [ThemeStr('fieldPath', ThemeAttr('types', 'key'), False),
+                         ThemeRef('separators', 'keyvalue_log', False),
+                         ThemeStr('""', ThemeAttr('logview', 'severity_info'), False)],
+                        LogLevel.INFO),
+                    (
+                        [ThemeStr('kind', ThemeAttr('types', 'key'), False),
+                         ThemeRef('separators', 'keyvalue_log', False),
+                         ThemeStr('"ServiceCIDR"', ThemeAttr('logview', 'severity_info'), False)],
+                        LogLevel.INFO),
+                    (
+                        [ThemeStr('apiVersion', ThemeAttr('types', 'key'), False),
+                         ThemeRef('separators', 'keyvalue_log', False),
+                         ThemeStr('"networking.k8s.io/v1"',
+                                  ThemeAttr('logview', 'severity_info'), False)],
+                        LogLevel.INFO),
+                    (
+                        [ThemeStr('type', ThemeAttr('types', 'key'), False),
+                         ThemeRef('separators', 'keyvalue_log', False),
+                         ThemeStr('"Warning"', ThemeAttr('logview', 'severity_warning'), False)],
+                        LogLevel.INFO),
+                    (
+                        [ThemeStr('reason', ThemeAttr('types', 'key'), False),
+                         ThemeRef('separators', 'keyvalue_log', False),
+                         ThemeStr('"KubernetesDefaultServiceCIDRError"',
+                                  ThemeAttr('logview', 'severity_info'), False)],
+                        LogLevel.INFO),
+                    (
+                        [ThemeStr('message', ThemeAttr('types', 'key'), False),
+                         ThemeRef('separators', 'keyvalue_log', False),
+                         ThemeStr('"The default ServiceCIDR can not be created"',
+                                  ThemeAttr('logview', 'severity_info'), False)],
+                        LogLevel.INFO),
+                ],
+                # expected_exception
+                None,
+            ),
+            # regular key=value
+            (
+                # message
+                "foo=bar",
+                # kwargs
+                {},
+                # expected_result
+                [
+                    ThemeStr("foo", ThemeAttr("types", "key"), False),
+                    ThemeRef("separators", "keyvalue_log", False),
+                    ThemeStr("bar", ThemeAttr("logview", "severity_info"), False),
+                ],
+                # expected_remnants
+                [],
+                # expected_exception
+                None,
+            ),
+        )
+
+        for indata, kwargs, expected_result, expected_remnants, expected_exception in testdata:
+            try:
+                _facility, _severity, themearray, remnants = fun(indata, **kwargs)
+                if themearray != expected_result or remnants != expected_remnants:
+                    message = f"{fun.__name__}() did not yield expected result:\n" \
+                              f"            input: {indata}\n" \
+                              f"           kwargs: {kwargs}\n" \
+                              f"           output: {themearray}\n" \
+                              f"         remnants: {remnants}\n" \
+                              f"         expected: {expected_result}\n" \
+                              f"expected remnants: {expected_remnants}"
+                    result = False
+            except Exception as e:  # pylint: disable=broad-except
+                if expected_exception is not None:
+                    if isinstance(e, expected_exception):
+                        pass
+                    else:
+                        message = f"{fun.__name__}() did not yield expected result:\n" \
+                                  f"          input: {indata}" \
+                                  f"         kwargs: {kwargs}\n" \
+                                  f"      exception: {type(e)}\n" \
+                                  f"       expected: {expected_exception}"
+                        result = False
+                else:
+                    message = f"{fun.__name__}() did not yield expected result:\n" \
+                              f"          input: {indata}\n" \
+                              f"         kwargs: {kwargs}\n" \
+                              f"      exception: {type(e)}\n" \
+                              f"       expected: {expected_result}\n" \
+                              f"expected remnants: {expected_remnants}"
+                    result = False
+
+    return message, result
+
+
+# pylint: disable-next=unused-argument
 def test_modinfo(verbose: bool = False) -> tuple[str, bool]:
     message = ""
     result = True
@@ -2880,7 +3133,6 @@ def test_directory(verbose: bool = False) -> tuple[str, bool]:
                 expected_result
             try:
                 tmp = fun(indata, severity=severity, facility=facility)
-                print(indata)
                 severity_result, facility_result, themearray, remnants_result = tmp
                 if tmp != expected_result:
                     message = f"{fun.__name__}() did not yield expected result:\n" \
@@ -3450,6 +3702,14 @@ tests: dict[tuple[str, ...], dict[str, Any]] = {
     },
     ("sysctl",): {
         "callable": test_sysctl,
+        "result": None,
+    },
+    ("key_value",): {
+        "callable": test_key_value,
+        "result": None,
+    },
+    ("key_value_with_leading_message",): {
+        "callable": test_key_value_with_leading_message,
         "result": None,
     },
     ("modinfo",): {

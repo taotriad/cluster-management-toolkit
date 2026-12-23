@@ -39,6 +39,7 @@ from clustermanagementtoolkit.logparser.init_parser_list import init_parser_list
 from clustermanagementtoolkit.logparser.iptables import iptables
 from clustermanagementtoolkit.logparser.is_timestamp import is_timestamp
 from clustermanagementtoolkit.logparser.key_value import key_value
+from clustermanagementtoolkit.logparser.key_value_with_leading_message import key_value_with_leading_message  # noqa: E501
 from clustermanagementtoolkit.logparser.letter_to_severity import letter_to_severity
 from clustermanagementtoolkit.logparser.logparser_types import LogparserConfiguration
 from clustermanagementtoolkit.logparser.logparser import logparser
@@ -78,6 +79,7 @@ __all__ = [
     "iptables",
     "is_timestamp",
     "key_value",
+    "key_value_with_leading_message",
     "letter_to_severity",
     "logparser",
     "lvl_to_4letter_severity",
