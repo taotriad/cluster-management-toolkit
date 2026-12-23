@@ -1,0 +1,59 @@
+---
+kind: "StorageVersion"
+api_family: "internal.apiserver.k8s.io"
+default_command: "storageversions"
+listview:
+  name: "Storage Versions"
+  group: "Storage & Backups"
+  field_indexes:
+    Normal:
+      fields: ["name", "storage_versions", "age"]
+  fields:
+    storage_versions:
+      header: "Storage Versions:"
+      path: "status#storageVersions"
+      type: "len"
+      formatter: "numerical"
+      align: "right"
+infoview:
+  name: "Storage Version Info"
+  infopad:
+    row_indexes:
+      Normal:
+        fields: ["common_encoding_version"]
+    rows:
+      common_encoding_version:
+        header: [["Common Encoding Version:", ["main", "infoheader"]]]
+        path: "status#commonEncodingVersion"
+        type: "str"
+        formatter: "version"
+  listpad:
+    listgetter: "listgetter_path"
+    listgetter_args:
+      path: "status#storageVersions"
+    infogetter: "generic_infogetter"
+    field_indexes:
+      Normal:
+        fields: ["api_server_id", "encoding_version",
+                 "decodable_versions", "served_versions"]
+        sortcolumn: "api_server_id"
+    fields:
+      api_server_id:
+        header: "API-server ID:"
+        path: "apiServerID"
+        type: "str"
+      encoding_version:
+        header: "Encodiing Version"
+        path: "encodingVersion"
+        type: "str"
+        formatter: "version"
+      decodable_versions:
+        header: "Decodable Versions:"
+        path: "decodableVersions"
+        type: "raw"
+        formatter: "version"
+      served_versions:
+        header: "Served Versions:"
+        path: "servedVersions"
+        type: "raw"
+        formatter: "version"

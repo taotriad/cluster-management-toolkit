@@ -1305,6 +1305,10 @@ KubeletSetupFailed:
   field_colors:
     - context: "main"
       type: "status_not_ok"
+KubernetesDefaultServiceCIDRError:
+  field_colors:
+    - context: "main"
+      type: "status_not_ok"
 KubernetesServiceCIDRError:
   field_colors:
     - context: "main"
