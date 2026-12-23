@@ -63,7 +63,7 @@ secrets, etc.
 
 ## Urgent Upgrade Notes for v0.8.11
 
-* Upstream `orjson` has unpatched criticial security vulnerabilities.
+* Upstream `orjson` has unpatched critical security vulnerabilities.
   While all JSON data that is serialised by CMT is considered trusted
   (data from the control plane), it has been decided that since upstream
   does not seem to be concerned about security issues in the `orjson` code-base
@@ -82,6 +82,8 @@ secrets, etc.
   deprecated in CMT v0.8.11 and will be removed in _v0.9.2_.
 * The _cmtadm_ `prepare` and `setup-control-plane` commands were
   deprecated in CMT v0.8.11 and will be removed in _v1.0.0_.
+* Non-templated installation is deprecated in CMT v0.8.11 and will be removed
+  in _v1.0.0_.
 
 ## Changes by Component in v0.8.11
 
@@ -133,6 +135,48 @@ N/A
   no longer get release exceptions for type warnings.
 * All remnants returned form `logparser.py` now behave in the same manner.
 * All modules have been refactored.
+* diffstat: 1070 files changed, 69388 insertions(+), 41138 deletions(-)
+
+### Notable view-file changes (changed API-files)
+
+* deckhouse.io (10 changed files)
+* aquasecurity.github.io.yaml (9 changed files)
+* aquasecurity.github.io (8 changed files)
+* kubeflow.org.yaml (7 changed files)
+* config.openshift.io (6 changed files)
+* cilium.io (6 changed files)
+* apps.kruise.io (6 changed files)
+* observability.deckhouse.io (6 changed files)
+* k8s.ovn.org (6 changed files)
+* neuvector.com (6 changed files)
+* yaml (6 changed files)
+* operator.tekton.dev.yaml (6 changed files)
+* cluster.x-k8s.io (5 changed files)
+* mlops.seldon.io (5 changed files)
+* apps.kruise.io.yaml (5 changed files)
+* kubevirt.io.yaml (5 changed files)
+
+### Notable view-file changes (changed line count)
+
+* views/DestinationRule.networking.istio.io.yaml (251 changed lines)
+* views/PodGroup.scheduling.k8s.io.yaml (155 changed lines)
+* views/variables/event_reasons.var (120 changed lines)
+* views/templates/VirtualMachine.kubevirt.io.yaml.j2 (82 changed lines)
+* views/Module.deckhouse.io.yaml (74 changed lines)
+* views/MutatingAdmissionPolicyBinding.admissionregistration.k8s.io.yaml (68 changed lines)
+* views/ValidatingAdmissionPolicyBinding.admissionregistration.k8s.io.yaml (68 changed lines)
+* views/ClusterNetworkPolicy.policy.networking.k8s.io.yaml (67 changed lines)
+* views/KubeadmConfigTemplate.bootstrap.cluster.x-k8s.io.yaml (58 changed lines)
+* views/__ClusterInfraAssessmentReportData.aquasecurity.github.io.yaml (51 changed lines)
+* views/__ClusterRbacAssessmentReportData.aquasecurity.github.io.yaml (51 changed lines)
+* views/__InfraAssessmentReportData.aquasecurity.github.io.yaml (51 changed lines)
+* views/__RbacAssessmentReportData.aquasecurity.github.io.yaml (51 changed lines)
+* views/MachineDrainRule.cluster.x-k8s.io.yaml (50 changed lines)
+* views/templates/KubeVirt.kubevirt.io.yaml.j2 (50 changed lines)
+
+### parser-file changes
+
+12 parserfiles were added.
 
 ## Known Regressions in v0.8.11
 
@@ -235,7 +279,49 @@ Version: 1.9.4
 Output:
 
 ```
-TODO
+Run started:2026-12-23 21:18:46.750558+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 67845
+	Total lines skipped (#nosec): 4
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+
+Run started:2026-12-23 21:18:49.588794+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 49701
+	Total lines skipped (#nosec): 4
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
 ```
 
 ### Coverage Results for v0.8.11
@@ -254,7 +340,525 @@ Version: 7.16.1
 
 Output:
 
-TODO
+| File                                                                                       | Statements |  Missing | Branches | Partial |  Coverage |
+| :----------------------------------------------------------------------------------------- | ---------: | -------: | -------: | ------: | --------: |
+| clustermanagementtoolkit/listgetters/get\_pod\_resource\_list.py                           |        436 |      415 |      226 |       0 |      3.2% |
+| clustermanagementtoolkit/curses\_helper/uiprops.py                                         |       1822 |     1691 |      894 |       0 |      4.8% |
+| clustermanagementtoolkit/infogetters/get\_obj.py                                           |        284 |      259 |      178 |       0 |      5.4% |
+| clustermanagementtoolkit/infogetters/get\_obj\_lookup.py                                   |         80 |       73 |       48 |       0 |      5.5% |
+| clustermanagementtoolkit/datagetters/datagetter\_latest\_version.py                        |         75 |       69 |       30 |       0 |      5.7% |
+| clustermanagementtoolkit/logparser/split\_json\_style.py                                   |        175 |      156 |      114 |       0 |      6.6% |
+| clustermanagementtoolkit/checks/get\_pod\_set.py                                           |         26 |       23 |       18 |       0 |      6.8% |
+| clustermanagementtoolkit/infogetters/get\_sas\_info.py                                     |         60 |       54 |       22 |       0 |      7.3% |
+| clustermanagementtoolkit/listgetters\_async/postprocessor\_node\_resources.py              |         54 |       48 |       28 |       0 |      7.3% |
+| clustermanagementtoolkit/checks/check\_running\_pods.py                                    |         90 |       80 |       46 |       0 |      7.4% |
+| clustermanagementtoolkit/infogetters/get\_obj\_ranges.py                                   |         39 |       34 |       24 |       0 |      7.9% |
+| clustermanagementtoolkit/formatters/format\_ansible.py                                     |         53 |       46 |       32 |       0 |      8.2% |
+| clustermanagementtoolkit/listgetters/get\_pod\_containers\_list.py                         |         46 |       40 |       24 |       0 |      8.6% |
+| clustermanagementtoolkit/infogetters/get\_eps\_subsets\_info.py                            |         33 |       28 |       20 |       0 |      9.4% |
+| clustermanagementtoolkit/logparser/expand\_event\_objectmeta.py                            |         69 |       59 |       36 |       0 |      9.5% |
+| clustermanagementtoolkit/checks/check\_file\_permissions.py                                |        123 |      107 |       42 |       0 |      9.7% |
+| clustermanagementtoolkit/listgetters/listgetter\_files.py                                  |         88 |       75 |       46 |       0 |      9.7% |
+| clustermanagementtoolkit/networkio/update\_version\_cache.py                               |        159 |      133 |       76 |       0 |     11.1% |
+| clustermanagementtoolkit/logparser/fold\_message\_with\_remnants.py                        |         48 |       40 |       24 |       0 |     11.1% |
+| clustermanagementtoolkit/logparser/initialise\_logparser.py                                |         58 |       48 |       32 |       0 |     11.1% |
+| clustermanagementtoolkit/infogetters/get\_container\_info.py                               |         44 |       37 |       18 |       0 |     11.3% |
+| clustermanagementtoolkit/checks/check\_kubelet\_and\_kube\_proxy\_versions.py              |         68 |       58 |       20 |       0 |     11.4% |
+| clustermanagementtoolkit/logparser/expand\_event.py                                        |         77 |       64 |       36 |       0 |     11.5% |
+| clustermanagementtoolkit/listgetters/get\_info\_by\_last\_applied\_configuration.py        |         41 |       34 |       18 |       0 |     11.9% |
+| clustermanagementtoolkit/listgetters/listgetter\_dir.py                                    |         56 |       46 |       28 |       0 |     11.9% |
+| clustermanagementtoolkit/networkio/download\_files.py                                      |        129 |      107 |       52 |       0 |     12.2% |
+| clustermanagementtoolkit/cluster\_actions/get\_crio\_version.py                            |         12 |       10 |        4 |       0 |     12.5% |
+| clustermanagementtoolkit/infogetters/get\_journalctl\_log.py                               |         74 |       61 |       30 |       0 |     12.5% |
+| clustermanagementtoolkit/infogetters/get\_obj\_tuple.py                                    |         37 |       30 |       18 |       0 |     12.7% |
+| clustermanagementtoolkit/formatters/format\_caddyfile.py                                   |        101 |       83 |       44 |       1 |     13.1% |
+| clustermanagementtoolkit/generators/fieldgenerator.py                                      |         51 |       41 |       24 |       0 |     13.3% |
+| clustermanagementtoolkit/infogetters/get\_obj\_status\_tuple.py                            |         27 |       22 |       10 |       0 |     13.5% |
+| clustermanagementtoolkit/kubernetes\_helper/get\_cluster\_name.py                          |         16 |       13 |        6 |       0 |     13.6% |
+| clustermanagementtoolkit/infogetters/logpad\_formatted.py                                  |         35 |       28 |       16 |       0 |     13.7% |
+| clustermanagementtoolkit/infogetters/generic\_infogetter.py                                |         31 |       25 |       12 |       0 |     14.0% |
+| clustermanagementtoolkit/infogetters/get\_cmt\_log.py                                      |         86 |       69 |       30 |       0 |     14.7% |
+| clustermanagementtoolkit/infogetters/\_\_get\_container\_info.py                           |         24 |       19 |       10 |       0 |     14.7% |
+| clustermanagementtoolkit/kubernetes\_helper/kubernetesresourcecache.py                     |         76 |       59 |       46 |       1 |     14.8% |
+| clustermanagementtoolkit/cmtlib/check\_versions\_yum.py                                    |         39 |       30 |       20 |       0 |     15.3% |
+| clustermanagementtoolkit/cluster\_actions/get\_api\_server\_package\_version.py            |         60 |       47 |       24 |       0 |     15.5% |
+| clustermanagementtoolkit/generators/generator\_list\_with\_status.py                       |         36 |       27 |       22 |       0 |     15.5% |
+| clustermanagementtoolkit/listgetters\_async/get\_context\_list.py                          |         28 |       22 |       10 |       0 |     15.8% |
+| clustermanagementtoolkit/curses\_helper/confirmationbox.py                                 |         53 |       43 |       10 |       0 |     15.9% |
+| clustermanagementtoolkit/kubernetes\_helper/get\_controller\_from\_owner\_references.py    |         17 |       13 |        8 |       0 |     16.0% |
+| clustermanagementtoolkit/listgetters/listgetter\_namespaced\_resources.py                  |         36 |       28 |       14 |       0 |     16.0% |
+| clustermanagementtoolkit/listgetters/get\_pv\_from\_pvc\_name.py                           |         21 |       16 |       10 |       0 |     16.1% |
+| clustermanagementtoolkit/checks/check\_control\_plane.py                                   |         68 |       54 |       18 |       0 |     16.3% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_write\_log.py                            |         78 |       61 |       38 |       2 |     16.4% |
+| clustermanagementtoolkit/logparser/parsing\_multiplexer.py                                 |        125 |       91 |       76 |       0 |     16.9% |
+| clustermanagementtoolkit/infogetters/get\_task\_log.py                                     |         35 |       26 |       18 |       0 |     17.0% |
+| clustermanagementtoolkit/kubernetes\_helper/list\_contexts.py                              |         21 |       16 |        8 |       0 |     17.2% |
+| clustermanagementtoolkit/curses\_helper/alert.py                                           |         31 |       23 |       12 |       0 |     18.6% |
+| clustermanagementtoolkit/curses\_helper/notice.py                                          |         31 |       23 |       12 |       0 |     18.6% |
+| clustermanagementtoolkit/infogetters/logpad\_files.py                                      |         35 |       25 |       18 |       0 |     18.9% |
+| clustermanagementtoolkit/kubernetes\_helper/get\_containers.py                             |         20 |       15 |        6 |       0 |     19.2% |
+| clustermanagementtoolkit/cmtlib/check\_versions\_zypper.py                                 |         31 |       22 |       14 |       0 |     20.0% |
+| clustermanagementtoolkit/kubernetes\_helper/set\_context.py                                |         22 |       15 |       12 |       0 |     20.6% |
+| clustermanagementtoolkit/curses\_helper/inputbox.py                                        |         49 |       38 |        4 |       0 |     20.8% |
+| clustermanagementtoolkit/logparser/json\_event.py                                          |         68 |       50 |       18 |       0 |     20.9% |
+| clustermanagementtoolkit/generators/generator\_timestamp\_with\_age.py                     |         41 |       29 |       16 |       0 |     21.1% |
+| clustermanagementtoolkit/logparser/split\_json\_style\_raw.py                              |         39 |       29 |        6 |       0 |     22.2% |
+| clustermanagementtoolkit/curses\_helper/progressbar.py                                     |         52 |       37 |       14 |       0 |     22.7% |
+| clustermanagementtoolkit/cluster\_actions/run\_playbooks.py                                |         44 |       30 |       16 |       0 |     23.3% |
+| clustermanagementtoolkit/infogetters/get\_traceflow.py                                     |         37 |       26 |       10 |       0 |     23.4% |
+| clustermanagementtoolkit/kubernetes\_helper/kuberneteshelper.py                            |       1317 |      951 |      624 |      67 |     23.6% |
+| clustermanagementtoolkit/curses\_helper/inputwrapper.py                                    |          6 |        4 |        2 |       0 |     25.0% |
+| clustermanagementtoolkit/generators/generator\_age\_raw.py                                 |         20 |       13 |        8 |       0 |     25.0% |
+| clustermanagementtoolkit/kubernetes\_helper/get\_pod\_restarts\_total.py                   |         20 |       13 |        8 |       0 |     25.0% |
+| clustermanagementtoolkit/networkio/scan\_and\_add\_ssh\_keys.py                            |         42 |       30 |        6 |       0 |     25.0% |
+| clustermanagementtoolkit/kubernetes\_helper/\_\_read\_kubeconfig.py                        |         40 |       28 |        4 |       0 |     27.3% |
+| clustermanagementtoolkit/curses\_helper/\_\_notification.py                                |         18 |       13 |        0 |       0 |     27.8% |
+| clustermanagementtoolkit/cluster\_actions/prepare\_vm\_template.py                         |         40 |       27 |        6 |       0 |     28.3% |
+| clustermanagementtoolkit/infogetters/get\_log\_info.py                                     |         40 |       27 |        6 |       0 |     28.3% |
+| clustermanagementtoolkit/generators/generator\_mem.py                                      |         30 |       19 |        8 |       0 |     28.9% |
+| clustermanagementtoolkit/logparser/logparser.py                                            |         51 |       33 |       10 |       0 |     29.5% |
+| clustermanagementtoolkit/logparser/reformat\_message\_remnants.py                          |         16 |       10 |        4 |       0 |     30.0% |
+| clustermanagementtoolkit/cmtlib/get\_latest\_upstream\_version.py                          |         14 |        9 |        2 |       0 |     31.2% |
+| clustermanagementtoolkit/cmtlib/identify\_arch.py                                          |         35 |       22 |        6 |       0 |     31.7% |
+| clustermanagementtoolkit/cluster\_actions/join\_nodes.py                                   |         41 |       25 |        8 |       0 |     32.7% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_delete\_log.py                           |         15 |        8 |        6 |       0 |     33.3% |
+| clustermanagementtoolkit/cluster\_actions/setup\_nodes.py                                  |         28 |       17 |        4 |       0 |     34.4% |
+| clustermanagementtoolkit/logparser/custom\_line.py                                         |         43 |       25 |        8 |       0 |     35.3% |
+| clustermanagementtoolkit/logparser/strip\_timestamp\_and\_match\_block\_end.py             |         15 |        8 |        4 |       0 |     36.8% |
+| clustermanagementtoolkit/kubernetes\_helper/guess\_kind\_with\_version.py                  |         11 |        6 |        0 |       0 |     45.5% |
+| clustermanagementtoolkit/cmtio/setup\_paths.py                                             |         49 |       18 |       18 |       0 |     46.3% |
+| clustermanagementtoolkit/cluster\_actions/create\_vm\_hosts.py                             |         19 |       10 |        0 |       0 |     47.4% |
+| clustermanagementtoolkit/curses\_helper/tag\_item.py                                       |          6 |        2 |        2 |       0 |     50.0% |
+| clustermanagementtoolkit/curses\_helper/untag\_item.py                                     |          6 |        2 |        2 |       0 |     50.0% |
+| clustermanagementtoolkit/listgetters\_async/get\_inventory\_list.py                        |          2 |        1 |        0 |       0 |     50.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_run\_playbook.py                         |        118 |       52 |       66 |       6 |     51.1% |
+| clustermanagementtoolkit/infogetters/get\_obj\_key\_value.py                               |         73 |       29 |       50 |       8 |     52.0% |
+| clustermanagementtoolkit/generators/generator\_address.py                                  |         15 |        6 |        2 |       0 |     52.9% |
+| clustermanagementtoolkit/generators/generator\_address\_with\_port.py                      |         15 |        6 |        2 |       0 |     52.9% |
+| clustermanagementtoolkit/generators/generator\_uri.py                                      |         15 |        6 |        2 |       0 |     52.9% |
+| clustermanagementtoolkit/infogetters/get\_pod\_info.py                                     |         62 |       27 |       18 |       6 |     53.8% |
+| clustermanagementtoolkit/logparser/key\_value.py                                           |        156 |       57 |      112 |      26 |     54.9% |
+| clustermanagementtoolkit/generators/generator\_selector.py                                 |         14 |        5 |        2 |       0 |     56.2% |
+| clustermanagementtoolkit/generators/generator\_toleration.py                               |         14 |        5 |        2 |       0 |     56.2% |
+| clustermanagementtoolkit/generators/format\_map\_value.py                                  |         14 |        6 |        0 |       0 |     57.1% |
+| clustermanagementtoolkit/generators/generator\_status.py                                   |         14 |        6 |        0 |       0 |     57.1% |
+| clustermanagementtoolkit/cmttypes/deeper\_get.py                                           |         31 |       12 |       12 |       4 |     58.1% |
+| clustermanagementtoolkit/curses\_helper/themeattr\_to\_curses.py                           |         55 |       20 |       26 |       7 |     59.3% |
+| clustermanagementtoolkit/cluster\_actions/prepare\_nodes.py                                |         20 |        8 |        0 |       0 |     60.0% |
+| clustermanagementtoolkit/listgetters/generic\_listgetter.py                                |         21 |        6 |        8 |       1 |     62.1% |
+| clustermanagementtoolkit/curses\_helper/read\_theme.py                                     |         40 |       13 |       12 |       2 |     63.5% |
+| clustermanagementtoolkit/infogetters/get\_obj\_items.py                                    |        113 |       37 |       78 |      12 |     63.9% |
+| clustermanagementtoolkit/listgetters/filter\_list\_entry.py                                |         93 |       28 |       66 |      12 |     66.0% |
+| clustermanagementtoolkit/curses\_helper/clear\_tagged\_items.py                            |          3 |        1 |        0 |       0 |     66.7% |
+| clustermanagementtoolkit/curses\_helper/get\_tagged\_items.py                              |          3 |        1 |        0 |       0 |     66.7% |
+| clustermanagementtoolkit/generators/generator\_age.py                                      |         12 |        4 |        0 |       0 |     66.7% |
+| clustermanagementtoolkit/kubernetes\_helper/resource\_kind\_to\_rtype.py                   |          3 |        1 |        0 |       0 |     66.7% |
+| clustermanagementtoolkit/logparser/format\_key\_value.py                                   |         26 |        6 |       10 |       2 |     66.7% |
+| clustermanagementtoolkit/logparser/merge\_message.py                                       |         21 |        5 |        6 |       2 |     66.7% |
+| clustermanagementtoolkit/curses\_helper/init\_curses.py                                    |        111 |       33 |       32 |       0 |     69.9% |
+| clustermanagementtoolkit/cmtio\_yaml/json\_dumps.py                                        |         18 |        5 |        2 |       1 |     70.0% |
+| clustermanagementtoolkit/kubernetes\_helper/poolmanagercontext.py                          |         39 |        7 |       12 |       4 |     70.6% |
+| clustermanagementtoolkit/infogetters/get\_node\_addresses.py                               |         32 |        8 |       16 |       6 |     70.8% |
+| clustermanagementtoolkit/generators/map\_value.py                                          |        106 |       26 |       58 |      11 |     73.8% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_run\_playbook\_on\_selection.py          |         27 |        5 |       12 |       5 |     74.4% |
+| clustermanagementtoolkit/logparser/init\_parser\_list.py                                   |        136 |       36 |       58 |       9 |     74.7% |
+| clustermanagementtoolkit/cmtio\_yaml/json\_loads.py                                        |         12 |        3 |        4 |       1 |     75.0% |
+| clustermanagementtoolkit/generators/generator\_timestamp.py                                |         12 |        3 |        0 |       0 |     75.0% |
+| clustermanagementtoolkit/cmtio/secure\_symlink.py                                          |         65 |       14 |       28 |       3 |     75.3% |
+| clustermanagementtoolkit/logparser/key\_value\_with\_leading\_message.py                   |         47 |        8 |       18 |       6 |     75.4% |
+| clustermanagementtoolkit/formatters/format\_cel.py                                         |         15 |        3 |        2 |       1 |     76.5% |
+| clustermanagementtoolkit/formatters/format\_rego.py                                        |         15 |        3 |        2 |       1 |     76.5% |
+| clustermanagementtoolkit/cmtlib/read\_cmtconfig.py                                         |         23 |        3 |        8 |       2 |     77.4% |
+| clustermanagementtoolkit/generators/generator\_list.py                                     |          9 |        2 |        0 |       0 |     77.8% |
+| clustermanagementtoolkit/datagetters/datagetter\_container\_status.py                      |         51 |        8 |       26 |       5 |     77.9% |
+| clustermanagementtoolkit/ansithemeprint/init\_ansithemeprint.py                            |         38 |        8 |        8 |       0 |     78.3% |
+| clustermanagementtoolkit/logparser/http.py                                                 |        154 |       26 |       46 |      10 |     79.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_get\_inventory\_pretty.py                |         75 |       16 |       42 |       2 |     79.5% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_get\_logs.py                             |         16 |        3 |        4 |       1 |     80.0% |
+| clustermanagementtoolkit/cmtlib/datetime\_to\_timestamp.py                                 |         20 |        3 |       10 |       3 |     80.0% |
+| clustermanagementtoolkit/curses\_helper/get\_tagged\_objects.py                            |          5 |        1 |        0 |       0 |     80.0% |
+| clustermanagementtoolkit/curses\_helper/in\_tagged\_items.py                               |          5 |        1 |        0 |       0 |     80.0% |
+| clustermanagementtoolkit/itemgetters/get\_list\_fields.py                                  |         83 |       14 |       52 |       9 |     80.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_print\_play\_results.py                  |         71 |        9 |       40 |      13 |     80.2% |
+| clustermanagementtoolkit/cmtlib/split\_match\_label\_selector.py                           |         15 |        3 |        6 |       1 |     81.0% |
+| clustermanagementtoolkit/logparser/iptables.py                                             |         59 |        9 |       34 |       6 |     81.7% |
+| clustermanagementtoolkit/formatters/format\_yaml.py                                        |         75 |       13 |       24 |       5 |     81.8% |
+| clustermanagementtoolkit/logparser/split\_glog.py                                          |         45 |        7 |       16 |       2 |     82.0% |
+| clustermanagementtoolkit/logparser/compile\_override\_rules.py                             |         23 |        4 |        6 |       1 |     82.8% |
+| clustermanagementtoolkit/cluster\_actions/get\_control\_planes.py                          |         29 |        4 |       12 |       3 |     82.9% |
+| clustermanagementtoolkit/cmtio\_yaml/secure\_read\_yaml\_all.py                            |         22 |        3 |        2 |       1 |     83.3% |
+| clustermanagementtoolkit/cmtio/secure\_copy.py                                             |         46 |        8 |       10 |       1 |     83.9% |
+| clustermanagementtoolkit/cmtio/secure\_write\_string.py                                    |         46 |        5 |       18 |       5 |     84.4% |
+| clustermanagementtoolkit/itemgetters/get\_strings\_from\_string.py                         |         22 |        3 |       10 |       2 |     84.4% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_get\_groups.py                           |         11 |        2 |        2 |       0 |     84.6% |
+| clustermanagementtoolkit/itemgetters/get\_package\_version\_list.py                        |         13 |        2 |        0 |       0 |     84.6% |
+| clustermanagementtoolkit/listgetters\_async/get\_kubernetes\_list.py                       |         48 |        5 |       18 |       3 |     84.8% |
+| clustermanagementtoolkit/curses\_helper/addthemearray.py                                   |         24 |        3 |        4 |       1 |     85.7% |
+| clustermanagementtoolkit/generators/format\_selector.py                                    |         75 |        6 |       50 |      11 |     86.4% |
+| clustermanagementtoolkit/datagetters/datagetter\_pod\_status.py                            |         89 |        7 |       52 |       7 |     87.2% |
+| clustermanagementtoolkit/cmtlib/make\_cel\_expression.py                                   |         10 |        0 |        6 |       2 |     87.5% |
+| clustermanagementtoolkit/formatters/format\_go.py                                          |          8 |        1 |        0 |       0 |     87.5% |
+| clustermanagementtoolkit/cmtvalidators/validate\_argument.py                               |        127 |       13 |       78 |       4 |     87.8% |
+| clustermanagementtoolkit/generators/get\_formatting.py                                     |         46 |        6 |       28 |       1 |     87.8% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_get\_inventory\_dict.py                  |         21 |        2 |        4 |       1 |     88.0% |
+| clustermanagementtoolkit/generators/format\_numerical\_with\_units.py                      |         55 |        4 |       30 |       6 |     88.2% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_results\_extract.py                      |         63 |        5 |       40 |       7 |     88.3% |
+| clustermanagementtoolkit/generators/generator\_hex.py                                      |         22 |        1 |        4 |       2 |     88.5% |
+| clustermanagementtoolkit/generators/format\_list.py                                        |        104 |       10 |       54 |       4 |     88.6% |
+| clustermanagementtoolkit/itemgetters/get\_affinity.py                                      |         43 |        3 |       22 |       4 |     89.2% |
+| clustermanagementtoolkit/infogetters/transform\_list.py                                    |         82 |        5 |       58 |      10 |     89.3% |
+| clustermanagementtoolkit/logparser/tab\_separated.py                                       |         57 |        5 |       18 |       3 |     89.3% |
+| clustermanagementtoolkit/ansible\_helper/populate\_playbooks\_from\_paths.py               |         36 |        4 |       12 |       1 |     89.6% |
+| clustermanagementtoolkit/cmtio\_yaml/secure\_read\_yaml.py                                 |         28 |        3 |        2 |       0 |     90.0% |
+| clustermanagementtoolkit/generators/format\_address.py                                     |         45 |        3 |       26 |       4 |     90.1% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_ping.py                                  |         33 |        2 |        8 |       2 |     90.2% |
+| clustermanagementtoolkit/cmtio\_yaml/ruyaml\_dump\_to\_string.py                           |         45 |        4 |       18 |       2 |     90.5% |
+| clustermanagementtoolkit/logparser/directory.py                                            |         73 |        6 |       32 |       4 |     90.5% |
+| clustermanagementtoolkit/formatters/format\_haproxy.py                                     |         41 |        3 |       12 |       2 |     90.6% |
+| clustermanagementtoolkit/ansithemeprint/ansithemeprint\_formatted.py                       |         59 |        3 |       26 |       5 |     90.6% |
+| clustermanagementtoolkit/networkio/verify\_checksum.py                                     |         40 |        3 |       24 |       3 |     90.6% |
+| clustermanagementtoolkit/infogetters/\_\_process\_timestamp.py                             |         27 |        2 |       16 |       2 |     90.7% |
+| clustermanagementtoolkit/formatters/render\_markdown.py                                    |        200 |       14 |      102 |      10 |     90.7% |
+| clustermanagementtoolkit/cmtlib/check\_versions\_apt.py                                    |         57 |        4 |       30 |       2 |     90.8% |
+| clustermanagementtoolkit/cmtio/secure\_which.py                                            |         42 |        3 |       24 |       3 |     90.9% |
+| clustermanagementtoolkit/itemgetters/get\_selector\_list.py                                |         28 |        2 |       16 |       2 |     90.9% |
+| clustermanagementtoolkit/logparser/seconds\_severity\_facility.py                          |         20 |        1 |        2 |       1 |     90.9% |
+| clustermanagementtoolkit/cmtio\_yaml/secure\_write\_yaml.py                                |         22 |        2 |        2 |       0 |     91.7% |
+| clustermanagementtoolkit/cmtvalidators/validate\_fqdn.py                                   |         76 |        6 |       46 |       2 |     91.8% |
+| clustermanagementtoolkit/formatters/identify\_data.py                                      |        133 |        6 |       60 |       7 |     92.2% |
+| clustermanagementtoolkit/cmtio/secure\_read.py                                             |         37 |        3 |       16 |       1 |     92.5% |
+| clustermanagementtoolkit/cni\_data/\_\_init\_\_.py                                         |         81 |        0 |       40 |       9 |     92.6% |
+| clustermanagementtoolkit/curses\_helper/percentagebar.py                                   |         22 |        1 |        6 |       1 |     92.9% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_remove\_groups.py                        |         31 |        2 |       12 |       1 |     93.0% |
+| clustermanagementtoolkit/logparser/custom\_override\_severity.py                           |         54 |        3 |       32 |       3 |     93.0% |
+| clustermanagementtoolkit/kubernetes\_helper/kubectl\_get\_version.py                       |         27 |        1 |        2 |       1 |     93.1% |
+| clustermanagementtoolkit/cmtlib/decode\_value.py                                           |         33 |        2 |       12 |       1 |     93.3% |
+| clustermanagementtoolkit/cmtlog/set\_level.py                                              |         18 |        1 |       12 |       1 |     93.3% |
+| clustermanagementtoolkit/cmtvalidators/validator\_path.py                                  |         22 |        1 |        8 |       1 |     93.3% |
+| clustermanagementtoolkit/infogetters/process\_value.py                                     |         94 |        5 |       62 |       5 |     93.6% |
+| clustermanagementtoolkit/infogetters/get\_node\_info.py                                    |         28 |        1 |        4 |       1 |     93.8% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_unset\_hostvars.py                       |         22 |        1 |       12 |       1 |     94.1% |
+| clustermanagementtoolkit/cmtio/secure\_mkdir.py                                            |         28 |        1 |        6 |       1 |     94.1% |
+| clustermanagementtoolkit/cmtlib/make\_set\_expression\_list.py                             |         64 |        3 |       38 |       3 |     94.1% |
+| clustermanagementtoolkit/ansithemeprint/ansithemeinput.py                                  |         27 |        1 |        8 |       1 |     94.3% |
+| clustermanagementtoolkit/ansithemeprint/ansithemeinput\_password.py                        |         28 |        1 |        8 |       1 |     94.4% |
+| clustermanagementtoolkit/infogetters/get\_key\_value\_info.py                              |         26 |        1 |       10 |       1 |     94.4% |
+| clustermanagementtoolkit/cmtvalidators/validator\_cidr.py                                  |         30 |        2 |        8 |       0 |     94.7% |
+| clustermanagementtoolkit/datagetters/datagetter\_api\_support.py                           |         26 |        1 |       12 |       1 |     94.7% |
+| clustermanagementtoolkit/curses\_helper/generate\_heatmap.py                               |         29 |        1 |       10 |       1 |     94.9% |
+| clustermanagementtoolkit/kubernetes\_helper/get\_node\_roles.py                            |         14 |        0 |        6 |       1 |     95.0% |
+| clustermanagementtoolkit/generators/format\_address\_with\_port.py                         |         42 |        1 |       20 |       2 |     95.2% |
+| clustermanagementtoolkit/cmtio/secure\_rmdir.py                                            |         32 |        1 |       10 |       1 |     95.2% |
+| clustermanagementtoolkit/itemgetters/get\_list\_as\_list.py                                |         60 |        2 |       46 |       3 |     95.3% |
+| clustermanagementtoolkit/formatters/format\_key\_value.py                                  |         70 |        3 |       40 |       2 |     95.5% |
+| clustermanagementtoolkit/listgetters/get\_metrics\_list.py                                 |         32 |        1 |       12 |       1 |     95.5% |
+| clustermanagementtoolkit/itemgetters/get\_key\_value.py                                    |         29 |        1 |       16 |       1 |     95.6% |
+| clustermanagementtoolkit/listgetters/listgetter\_matchrules.py                             |         30 |        0 |       16 |       2 |     95.7% |
+| clustermanagementtoolkit/networkio/get\_github\_version.py                                 |         36 |        2 |       12 |       0 |     95.8% |
+| clustermanagementtoolkit/ansithemeprint/ansithemestr.py                                    |         71 |        2 |       26 |       2 |     95.9% |
+| clustermanagementtoolkit/formatters/format\_fluentbit.py                                   |         34 |        0 |       16 |       2 |     96.0% |
+| clustermanagementtoolkit/generators/format\_toleration.py                                  |         49 |        1 |       26 |       2 |     96.0% |
+| clustermanagementtoolkit/infogetters/get\_obj\_regex.py                                    |         30 |        0 |       20 |       2 |     96.0% |
+| clustermanagementtoolkit/checks/check\_insecure\_kube\_config\_options.py                  |         39 |        1 |       12 |       1 |     96.1% |
+| clustermanagementtoolkit/cmtlib/timestamp\_to\_datetime.py                                 |         37 |        1 |       14 |       1 |     96.1% |
+| clustermanagementtoolkit/itemgetters/get\_prepopulated\_list.py                            |         39 |        0 |       12 |       2 |     96.1% |
+| clustermanagementtoolkit/cmtlib/normalise\_mem\_bytes\_to\_str.py                          |         16 |        0 |       10 |       1 |     96.2% |
+| clustermanagementtoolkit/infogetters/get\_obj\_remap.py                                    |         35 |        1 |       22 |       1 |     96.5% |
+| clustermanagementtoolkit/commandparser/\_\_sub\_usage.py                                   |         62 |        2 |       26 |       1 |     96.6% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_add\_hosts.py                            |         42 |        2 |       18 |       0 |     96.7% |
+| clustermanagementtoolkit/reexecutor/\_\_init\_\_.py                                        |         69 |        1 |       26 |       2 |     96.8% |
+| clustermanagementtoolkit/generators/get\_formatter.py                                      |         52 |        1 |       12 |       1 |     96.9% |
+| clustermanagementtoolkit/cmtlib/age\_to\_seconds.py                                        |         24 |        0 |       12 |       1 |     97.2% |
+| clustermanagementtoolkit/kubernetes\_helper/guess\_kind.py                                 |         47 |        1 |       28 |       1 |     97.3% |
+| clustermanagementtoolkit/listgetters/listgetter\_path.py                                   |         91 |        1 |       60 |       3 |     97.4% |
+| clustermanagementtoolkit/formatters/themearray\_formatter.py                               |         60 |        1 |       20 |       1 |     97.5% |
+| clustermanagementtoolkit/infogetters/get\_promrules\_info.py                               |         31 |        0 |       14 |       1 |     97.8% |
+| clustermanagementtoolkit/cmttypes/deep\_get\_list.py                                       |         32 |        1 |       24 |       0 |     98.2% |
+| clustermanagementtoolkit/itemgetters/get\_dict\_list.py                                    |         35 |        0 |       22 |       1 |     98.2% |
+| clustermanagementtoolkit/commandparser/parse\_commandline.py                               |        129 |        1 |       54 |       2 |     98.4% |
+| clustermanagementtoolkit/cmtvalidators/validate\_name.py                                   |         45 |        0 |       30 |       1 |     98.7% |
+| clustermanagementtoolkit/formatters/format\_markdown\_table.py                             |         68 |        0 |       18 |       1 |     98.8% |
+| clustermanagementtoolkit/logparser/custom\_splitter.py                                     |         97 |        0 |       36 |       1 |     99.2% |
+| clustermanagementtoolkit/curses\_helper/themestr.py                                        |        165 |        0 |       54 |       1 |     99.5% |
+| clustermanagementtoolkit/commandparser/\_\_usage.py                                        |        221 |        1 |      164 |       0 |     99.7% |
+| clustermanagementtoolkit/\_\_init\_\_.py                                                   |          0 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/about/\_\_init\_\_.py                                             |         17 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/\_\_ansible\_create\_inventory.py                 |         27 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/\_\_init\_\_.py                                   |         29 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_create\_groups.py                        |         24 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_extract\_failure.py                      |         39 |        0 |       30 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_get\_groups\_by\_host.py                 |          9 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_get\_hosts\_by\_group.py                 |          9 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_helper\_types.py                         |          7 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_print\_action\_summary.py                |         26 |        0 |       14 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_print\_task\_results.py                  |         37 |        0 |       24 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_remove\_hosts.py                         |         17 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_set\_groupvars.py                        |         23 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_set\_hostvars.py                         |         21 |        0 |       10 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_set\_vars.py                             |         23 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/ansible\_unset\_groupvars.py                      |         24 |        0 |       14 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/get\_playbook\_path.py                            |         30 |        0 |       14 |       0 |    100.0% |
+| clustermanagementtoolkit/ansible\_helper/populate\_playbooks\_from\_filenames.py           |          9 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/ansithemeprint/\_\_init\_\_.py                                    |         13 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/ansithemeprint/ansithemearray\_to\_str.py                         |         35 |        0 |       18 |       0 |    100.0% |
+| clustermanagementtoolkit/ansithemeprint/ansithemeprint.py                                  |         29 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/ansithemeprint/ansithemestr\_join\_list.py                        |         21 |        0 |       10 |       0 |    100.0% |
+| clustermanagementtoolkit/ansithemeprint/clear\_screen.py                                   |         11 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/ansithemeprint/theme.py                                           |         13 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/ansithemeprint/themearray\_len.py                                 |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/ansithemeprint/themearray\_ljust.py                               |          7 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/ansithemeprint/themearray\_override\_formatting.py                |         10 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/checks/\_\_init\_\_.py                                            |         12 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/checks/check\_ansible\_dir\_permissions.py                        |         51 |        0 |       18 |       0 |    100.0% |
+| clustermanagementtoolkit/checks/check\_client\_server\_version\_match.py                   |         82 |        0 |       24 |       0 |    100.0% |
+| clustermanagementtoolkit/checks/check\_disable\_strict\_host\_key\_checking.py             |         25 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/checks/check\_known\_hosts\_hashing.py                            |         30 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/checks/check\_netrc\_permissions.py                               |         41 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/checks/check\_sudo\_configuration.py                              |         53 |        0 |       22 |       0 |    100.0% |
+| clustermanagementtoolkit/cluster\_actions/\_\_init\_\_.py                                  |         10 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtio/\_\_init\_\_.py                                             |         16 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtio/check\_path.py                                              |        121 |        0 |       74 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtio/execute\_command.py                                         |          7 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtio/execute\_command\_with\_response.py                         |          8 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtio/expand\_path.py                                             |         34 |        0 |       24 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtio/join\_securitystatus\_set.py                                |          8 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtio/secure\_read\_string.py                                     |          6 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtio/secure\_rm.py                                               |         24 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtio\_yaml/\_\_init\_\_.py                                       |          7 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/\_\_init\_\_.py                                            |         43 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/check\_allowlist.py                                        |         16 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/chunk\_list.py                                             |         11 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/clamp.py                                                   |          8 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/cmtconfig.py                                               |          2 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/disksize\_to\_human.py                                     |         10 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/get\_since.py                                              |         14 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/identify\_distro.py                                        |         38 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/lstrip\_count.py                                           |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/make\_label\_selector.py                                   |          6 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/make\_label\_selector\_set\_expression.py                  |         10 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/make\_set\_expression.py                                   |          8 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/next\_option.py                                            |          9 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/none\_timestamp.py                                         |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/normalise\_cpu\_usage\_to\_millicores.py                   |         16 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/normalise\_mem\_to\_bytes.py                               |         13 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/populate\_template.py                                      |         13 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/read\_configdir.py                                         |         16 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/reformat\_timestamp.py                                     |          9 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/replace\_newlines.py                                       |          9 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/replace\_quotes.py                                         |          8 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/rstrip\_count.py                                           |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/seconds\_to\_age.py                                        |         42 |        0 |       24 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/split\_msg.py                                              |         10 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/strip\_ansicodes.py                                        |          7 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/substitute\_list.py                                        |          5 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/substitute\_string.py                                      |          6 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/versiontuple.py                                            |          7 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib/wrap\_line.py                                              |         22 |        0 |       14 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib\_ext/\_\_init\_\_.py                                       |          2 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlib\_ext/get\_package\_versions.py                             |         29 |        0 |       14 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlog/\_\_init\_\_.py                                            |          6 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlog/log.py                                                     |         45 |        0 |       20 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlog/log\_array\_to\_string.py                                  |         15 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlog/logger.py                                                  |          6 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtlog/set\_logger.py                                             |         15 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtpaths/\_\_init\_\_.py                                          |         90 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/\_\_init\_\_.py                                          |         15 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/cmttypes\_types.py                                       |         84 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/deep\_get.py                                             |         12 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/deep\_get\_str\_tuple\_paths.py                          |         20 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/deep\_get\_with\_fallback.py                             |         14 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/deep\_pop.py                                             |         11 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/deep\_set.py                                             |         17 |        0 |       10 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/dictpath.py                                              |          2 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/exceptions.py                                            |        155 |        0 |       42 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/filepath.py                                              |         71 |        0 |       16 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/get\_loglevel\_names.py                                  |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/loglevel\_to\_name.py                                    |          7 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/name\_to\_loglevel.py                                    |          7 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/reformat\_msg.py                                         |          8 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/cmttypes/validate\_args.py                                        |         90 |        0 |       54 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtvalidators/\_\_init\_\_.py                                     |          9 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtvalidators/set\_programname.py                                 |          6 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtvalidators/validator\_bool.py                                  |         19 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtvalidators/validator\_int.py                                   |         32 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/cmtvalidators/validator\_taint.py                                 |         43 |        0 |       20 |       0 |    100.0% |
+| clustermanagementtoolkit/commandparser/\_\_command\_usage.py                               |          6 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/commandparser/\_\_find\_command.py                                |         25 |        0 |       10 |       0 |    100.0% |
+| clustermanagementtoolkit/commandparser/\_\_init\_\_.py                                     |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/commandparser/\_\_version.py                                      |         13 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/commandparser/commandparser\_types.py                             |         17 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/\_\_init\_\_.py                                    |         51 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/color\_log\_severity.py                            |          5 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/color\_status\_group.py                            |         14 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/curses\_globals.py                                 |         12 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/curses\_helper\_types.py                           |          7 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/format\_helptext.py                                |          8 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/get\_labels.py                                     |         11 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/get\_mousemask.py                                  |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/get\_theme\_ref.py                                 |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/map\_key.py                                        |         39 |        0 |       18 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/scrollbar\_horizontal.py                           |         36 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/scrollbar\_vertical.py                             |         37 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/set\_mousemask.py                                  |          5 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_compact.py                             |         21 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_detab.py                               |         27 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_flatten.py                             |         17 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_len.py                                 |          6 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_lstrip.py                              |         11 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_replace.py                             |         17 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_rstrip.py                              |         11 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_select.py                              |         18 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_split.py                               |         15 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_strip.py                               |          5 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_to\_string.py                          |         11 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_truncate.py                            |         20 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themearray\_wrap\_line.py                          |         36 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themeattr\_to\_curses\_merged.py                   |          5 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/themestring\_to\_cursestuple.py                    |         10 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/window\_tee\_hline.py                              |         19 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/curses\_helper/window\_tee\_vline.py                              |         19 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/datagetters/\_\_init\_\_.py                                       |         13 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/datagetters/datagetter\_deprecated\_api.py                        |         11 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/datagetters/datagetter\_endpoint\_ips.py                          |         21 |        0 |       10 |       0 |    100.0% |
+| clustermanagementtoolkit/datagetters/datagetter\_eps\_endpoints.py                         |         18 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/datagetters/datagetter\_metrics.py                                |         12 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/fieldgetters/\_\_init\_\_.py                                      |          5 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/fieldgetters/fieldgetter\_api\_server\_version.py                 |         17 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/fieldgetters/fieldgetter\_executable\_version.py                  |         30 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/fieldgetters/fieldgetter\_kubernetes\_object\_version.py          |         23 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/\_\_init\_\_.py                                        |         40 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/\_\_str\_representer.py                                |          5 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/apply\_focus\_filter.py                                |         15 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/colorschemes.py                                        |         29 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_binary.py                                      |          6 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_crt.py                                         |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_css.py                                         |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_diff.py                                        |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_dmesg.py                                       |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_docker.py                                      |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_generic.py                                     |         19 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_html.py                                        |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_ini.py                                         |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_javascript.py                                  |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_known\_hosts.py                                |         15 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_mosquitto.py                                   |         14 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_nginx.py                                       |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_none.py                                        |         12 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_powershell.py                                  |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_promql.py                                      |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_pygments\_generic.py                           |         18 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_python.py                                      |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_python\_traceback.py                           |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_shellscript.py                                 |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_toml.py                                        |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/format\_xml.py                                         |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/map\_dataformat.py                                     |         37 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/formatters/reformat\_json.py                                      |          7 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/\_\_init\_\_.py                                        |         24 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/align\_and\_pad.py                                     |         17 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/builtin\_fields.py                                     |          6 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/field\_formatter\_allowlist.py                         |         10 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/format\_special.py                                     |         20 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/format\_timestamp.py                                   |         21 |        0 |       10 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/format\_uri.py                                         |         47 |        0 |       22 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/format\_version.py                                     |         32 |        0 |       14 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/formatter\_to\_generator.py                            |         17 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/generator\_basic.py                                    |         26 |        0 |       10 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/generator\_numerical\_with\_units.py                   |         23 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/generator\_value\_mapper.py                            |         15 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/generator\_version.py                                  |         16 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/generators/generators\_types.py                                   |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/github\_tags/\_\_init\_\_.py                                      |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/helptexts/\_\_init\_\_.py                                         |         24 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/\_\_init\_\_.py                                       |         40 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/\_\_process\_string.py                                |          8 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/filter\_data.py                                       |         39 |        0 |       22 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/format\_controller.py                                 |         17 |        0 |       10 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/get\_auth\_rule\_info.py                              |         40 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/get\_limit\_info.py                                   |         29 |        0 |       16 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/get\_obj\_dictlist.py                                 |         16 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/get\_obj\_list.py                                     |         20 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/get\_rq\_item\_info.py                                |         15 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/get\_subsets\_info.py                                 |         54 |        0 |       44 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/get\_themearrays.py                                   |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/infogetter\_allowlist.py                              |         20 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/transform\_filter.py                                  |          7 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/infogetters/when\_filter.py                                       |        102 |        0 |       68 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/\_\_init\_\_.py                                       |         23 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_conditions.py                                    |         20 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_endpoint\_ips.py                                 |         19 |        0 |       14 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_events.py                                        |         17 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_image\_list.py                                   |         20 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_kubernetes\_objects.py                           |         70 |        0 |       30 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_list\_as\_string.py                              |         14 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_pod\_configmaps.py                               |         58 |        0 |       40 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_pv\_type.py                                      |          8 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_resource\_list.py                                |         12 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_security\_context.py                             |         15 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_svc\_port\_target\_endpoints.py                  |         31 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_tolerations.py                                   |          9 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/get\_volume\_properties.py                            |         24 |        0 |       10 |       0 |    100.0% |
+| clustermanagementtoolkit/itemgetters/itemgetter\_allowlist.py                              |         22 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/kubernetes\_helper/\_\_init\_\_.py                                |         17 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/kubernetes\_helper/get\_image\_version.py                         |          7 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/kubernetes\_helper/get\_node\_status.py                           |         35 |        0 |       18 |       0 |    100.0% |
+| clustermanagementtoolkit/kubernetes\_helper/kind\_tuple\_to\_name.py                       |         10 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/kubernetes\_helper/update\_api\_status.py                         |         11 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/kubernetes\_resources/\_\_init\_\_.py                             |          5 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/\_\_init\_\_.py                                       |         22 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/check\_matchlist.py                                   |         11 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/get\_device\_model.py                                 |         10 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/get\_ingress\_rule\_list.py                           |         25 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/get\_netpol\_rule\_list.py                            |         52 |        0 |       26 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/get\_pv\_status.py                                    |         18 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/listgetter\_allowlist.py                              |         22 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/listgetter\_ansible\_volumes.py                       |         37 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/listgetter\_configmap\_data.py                        |         18 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/listgetter\_dict\_list.py                             |         29 |        0 |       18 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/listgetter\_feature\_gates.py                         |         17 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/listgetter\_join\_dicts\_to\_list.py                  |         24 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/listgetter\_join\_lists.py                            |         18 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/listgetter\_noop.py                                   |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/listgetter\_policy\_rules.py                          |         57 |        0 |       24 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters/split\_matchlist.py                                   |         14 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters\_async/\_\_init\_\_.py                                |          5 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters\_async/listgetter\_async\_allowlist.py                |          5 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/listgetters\_async/listgetter\_async\_postprocessor\_allowlist.py |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/\_\_init\_\_.py                                         |         37 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/get\_parser\_list.py                                    |          8 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/init\_logparser\_configuration.py                       |         10 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/is\_timestamp.py                                        |          5 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/letter\_to\_severity.py                                 |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/logparser\_types.py                                     |         20 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/lvl\_to\_4letter\_severity.py                           |          4 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/lvl\_to\_letter\_severity.py                            |          4 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/lvl\_to\_word\_severity.py                              |          4 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/match\_block\_end.py                                    |         38 |        0 |       32 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/match\_block\_start.py                                  |         40 |        0 |       32 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/match\_name.py                                          |         18 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/modinfo.py                                              |         17 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/month\_to\_numerical.py                                 |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/severity\_to\_string.py                                 |         20 |        0 |       12 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/split\_bracketed\_severity.py                           |         14 |        0 |        4 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/split\_iso\_timestamp.py                                |         71 |        0 |       16 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/str\_3letter\_to\_severity.py                           |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/str\_4letter\_to\_severity.py                           |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/str\_to\_severity.py                                    |         16 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/strip\_iso\_timestamp.py                                |          5 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/strip\_iso\_timestamp\_with\_tz.py                      |          6 |        0 |        2 |       0 |    100.0% |
+| clustermanagementtoolkit/logparser/sysctl.py                                               |         24 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/networkio/\_\_init\_\_.py                                         |          8 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/networkio/candidate\_version\_function\_allowlist.py              |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/networkio/get\_netrc\_token.py                                    |         23 |        0 |       10 |       0 |    100.0% |
+| clustermanagementtoolkit/networkio/reformat\_github\_release\_notes.py                     |         16 |        0 |        8 |       0 |    100.0% |
+| clustermanagementtoolkit/networkio/reformatter\_allowlist.py                               |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/objgetters/\_\_init\_\_.py                                        |          6 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/objgetters/objgetter\_ansible\_facts.py                           |         17 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/objgetters/objgetter\_ansible\_log.py                             |         42 |        0 |        6 |       0 |    100.0% |
+| clustermanagementtoolkit/objgetters/objgetter\_journalctl\_log.py                          |          5 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/pvtypes/\_\_init\_\_.py                                           |          3 |        0 |        0 |       0 |    100.0% |
+| clustermanagementtoolkit/recommended\_permissions/\_\_init\_\_.py                          |          9 |        0 |        0 |       0 |    100.0% |
+| **TOTAL**                                                                                  |  **20347** | **7307** | **8612** | **477** | **60.5%** |
 
 ### Flake8 Results for v0.8.11
 
@@ -265,7 +869,7 @@ Version: 7.3.0
 
 Output:
 
-TODO
+No output.
 
 ### mypy Results for v0.8.11
 
@@ -274,16 +878,96 @@ Execute with `make mypy-markdown`.
 
 Version: 2.4.0
 
-TODO
+| Source file                                          | Score                                           |
+| :--------------------------------------------------- | :---------------------------------------------- |
+| **cmt.py**                                           | **Success: no issues found in 1 source file**   |
+| **cmtadm.py**                                        | **Success: no issues found in 1 source file**   |
+| **cmt-install.py**                                   | **Success: no issues found in 1 source file**   |
+| **cmtinv.py**                                        | **Success: no issues found in 1 source file**   |
+| **cmu.py**                                           | **Success: no issues found in 1 source file**   |
+| **clustermanagementtoolkit/about**                   | **Success: no issues found in 1 source file**   |
+| **clustermanagementtoolkit/ansithemeprint**          | **Success: no issues found in 14 source files** |
+| **clustermanagementtoolkit/cluster_actions**         | **Success: no issues found in 10 source files** |
+| **clustermanagementtoolkit/cmtio_yaml**              | **Success: no issues found in 7 source files**  |
+| **clustermanagementtoolkit/cmtlog**                  | **Success: no issues found in 6 source files**  |
+| **clustermanagementtoolkit/cmttypes**                | **Success: no issues found in 17 source files** |
+| **clustermanagementtoolkit/cni_data**                | **Success: no issues found in 1 source file**   |
+| **clustermanagementtoolkit/curses_helper**           | **Success: no issues found in 51 source files** |
+| **clustermanagementtoolkit/fieldgetters**            | **Success: no issues found in 4 source files**  |
+| **clustermanagementtoolkit/generators**              | **Success: no issues found in 39 source files** |
+| **clustermanagementtoolkit/helptexts**               | **Success: no issues found in 1 source file**   |
+| **clustermanagementtoolkit/kubernetes_helper**       | **Success: no issues found in 20 source files** |
+| **clustermanagementtoolkit/listgetters**             | **Success: no issues found in 28 source files** |
+| **clustermanagementtoolkit/logparser**               | **Success: no issues found in 49 source files** |
+| **clustermanagementtoolkit/objgetters**              | **Success: no issues found in 4 source files**  |
+| **clustermanagementtoolkit/reexecutor**              | **Success: no issues found in 1 source file**   |
+| **clustermanagementtoolkit/ansible_helper**          | **Success: no issues found in 31 source files** |
+| **clustermanagementtoolkit/checks**                  | **Success: no issues found in 13 source files** |
+| **clustermanagementtoolkit/cmtio**                   | **Success: no issues found in 16 source files** |
+| **clustermanagementtoolkit/cmtlib**                  | **Success: no issues found in 43 source files** |
+| **clustermanagementtoolkit/cmtlib_ext**              | **Success: no issues found in 2 source files**  |
+| **clustermanagementtoolkit/cmtpaths**                | **Success: no issues found in 1 source file**   |
+| **clustermanagementtoolkit/cmtvalidators**           | **Success: no issues found in 10 source files** |
+| **clustermanagementtoolkit/commandparser**           | **Success: no issues found in 8 source files**  |
+| **clustermanagementtoolkit/datagetters**             | **Success: no issues found in 9 source files**  |
+| **clustermanagementtoolkit/formatters**              | **Success: no issues found in 41 source files** |
+| **clustermanagementtoolkit/github_tags**             | **Success: no issues found in 1 source file**   |
+| **clustermanagementtoolkit/infogetters**             | **Success: no issues found in 43 source files** |
+| **clustermanagementtoolkit/itemgetters**             | **Success: no issues found in 24 source files** |
+| **clustermanagementtoolkit/kubernetes_resources**    | **Success: no issues found in 1 source file**   |
+| **clustermanagementtoolkit/listgetters_async**       | **Success: no issues found in 7 source files**  |
+| **clustermanagementtoolkit/networkio**               | **Success: no issues found in 10 source files** |
+| **clustermanagementtoolkit/pvtypes**                 | **Success: no issues found in 1 source file**   |
+| **clustermanagementtoolkit/recommended_permissions** | **Success: no issues found in 1 source file**   |
 
 ### Pylint Results for v0.8.11
 
 Commandline: `pylint --py-version 3.11 --disable W0511, similarities --enable useless-suppression`.
 Table generated with `make pylint-markdown`.
 
-Version: 4.0.8
+Version: 4.0.9
 
-TODO
+| Source file                                          |        Score |
+| :--------------------------------------------------- | -----------: |
+| **cmt.py**                                           | **10.00/10** |
+| **cmtadm.py**                                        | **10.00/10** |
+| **cmt-install.py**                                   | **10.00/10** |
+| **cmtinv.py**                                        | **10.00/10** |
+| **cmu.py**                                           | **10.00/10** |
+| **clustermanagementtoolkit/about**                   | **10.00/10** |
+| **clustermanagementtoolkit/ansithemeprint**          | **10.00/10** |
+| **clustermanagementtoolkit/cluster_actions**         | **10.00/10** |
+| **clustermanagementtoolkit/cmtio_yaml**              | **10.00/10** |
+| **clustermanagementtoolkit/cmtlog**                  | **10.00/10** |
+| **clustermanagementtoolkit/cmttypes**                | **10.00/10** |
+| **clustermanagementtoolkit/cni_data**                | **10.00/10** |
+| **clustermanagementtoolkit/curses_helper**           | **10.00/10** |
+| **clustermanagementtoolkit/fieldgetters**            | **10.00/10** |
+| **clustermanagementtoolkit/generators**              | **10.00/10** |
+| **clustermanagementtoolkit/helptexts**               | **10.00/10** |
+| **clustermanagementtoolkit/kubernetes_helper**       | **10.00/10** |
+| **clustermanagementtoolkit/listgetters**             | **10.00/10** |
+| **clustermanagementtoolkit/logparser**               | **10.00/10** |
+| **clustermanagementtoolkit/objgetters**              | **10.00/10** |
+| **clustermanagementtoolkit/reexecutor**              | **10.00/10** |
+| **clustermanagementtoolkit/ansible_helper**          | **10.00/10** |
+| **clustermanagementtoolkit/checks**                  | **10.00/10** |
+| **clustermanagementtoolkit/cmtio**                   | **10.00/10** |
+| **clustermanagementtoolkit/cmtlib**                  | **10.00/10** |
+| **clustermanagementtoolkit/cmtlib_ext**              | **10.00/10** |
+| **clustermanagementtoolkit/cmtpaths**                | **10.00/10** |
+| **clustermanagementtoolkit/cmtvalidators**           | **10.00/10** |
+| **clustermanagementtoolkit/commandparser**           | **10.00/10** |
+| **clustermanagementtoolkit/datagetters**             | **10.00/10** |
+| **clustermanagementtoolkit/formatters**              | **10.00/10** |
+| **clustermanagementtoolkit/github_tags**             | **10.00/10** |
+| **clustermanagementtoolkit/infogetters**             | **10.00/10** |
+| **clustermanagementtoolkit/itemgetters**             | **10.00/10** |
+| **clustermanagementtoolkit/kubernetes_resources**    | **10.00/10** |
+| **clustermanagementtoolkit/listgetters_async**       | **10.00/10** |
+| **clustermanagementtoolkit/networkio**               | **10.00/10** |
+| **clustermanagementtoolkit/pvtypes**                 | **10.00/10** |
+| **clustermanagementtoolkit/recommended_permissions** | **10.00/10** |
 
 ### Regexploit Results for v0.8.11
 
@@ -295,7 +979,13 @@ Version: 1.0.0
 Output:
 
 ```
-TODO
+Running regexploit-py to check for ReDoS attacks
+
+Checking executables
+Processed 119 regexes
+
+Checking libraries
+Processed 130 regexes
 ```
 
 ### Ruff Results for v0.8.11
@@ -307,19 +997,105 @@ Version: 0.16.10
 
 Output:
 
-TODO
+File: cmt.py
+All checks passed!
+File: cmtadm.py
+All checks passed!
+File: cmt-install.py
+All checks passed!
+File: cmtinv.py
+All checks passed!
+File: cmu.py
+All checks passed!
+File: clustermanagementtoolkit/about
+All checks passed!
+File: clustermanagementtoolkit/ansithemeprint
+All checks passed!
+File: clustermanagementtoolkit/cluster_actions
+All checks passed!
+File: clustermanagementtoolkit/cmtio_yaml
+All checks passed!
+File: clustermanagementtoolkit/cmtlog
+All checks passed!
+File: clustermanagementtoolkit/cmttypes
+All checks passed!
+File: clustermanagementtoolkit/cni_data
+All checks passed!
+File: clustermanagementtoolkit/curses_helper
+All checks passed!
+File: clustermanagementtoolkit/fieldgetters
+All checks passed!
+File: clustermanagementtoolkit/generators
+All checks passed!
+File: clustermanagementtoolkit/helptexts
+All checks passed!
+File: clustermanagementtoolkit/kubernetes_helper
+All checks passed!
+File: clustermanagementtoolkit/listgetters
+All checks passed!
+File: clustermanagementtoolkit/logparser
+All checks passed!
+File: clustermanagementtoolkit/objgetters
+All checks passed!
+File: clustermanagementtoolkit/reexecutor
+All checks passed!
+File: clustermanagementtoolkit/ansible_helper
+All checks passed!
+File: clustermanagementtoolkit/checks
+All checks passed!
+File: clustermanagementtoolkit/cmtio
+All checks passed!
+File: clustermanagementtoolkit/cmtlib
+All checks passed!
+File: clustermanagementtoolkit/cmtlib_ext
+All checks passed!
+File: clustermanagementtoolkit/cmtpaths
+All checks passed!
+File: clustermanagementtoolkit/cmtvalidators
+All checks passed!
+File: clustermanagementtoolkit/commandparser
+All checks passed!
+File: clustermanagementtoolkit/datagetters
+All checks passed!
+File: clustermanagementtoolkit/formatters
+All checks passed!
+File: clustermanagementtoolkit/github_tags
+All checks passed!
+File: clustermanagementtoolkit/infogetters
+All checks passed!
+File: clustermanagementtoolkit/itemgetters
+All checks passed!
+File: clustermanagementtoolkit/kubernetes_resources
+All checks passed!
+File: clustermanagementtoolkit/listgetters_async
+All checks passed!
+File: clustermanagementtoolkit/networkio
+All checks passed!
+File: clustermanagementtoolkit/pvtypes
+All checks passed!
+File: clustermanagementtoolkit/recommended_permissions
+All checks passed!
 
 ### Semgrep Results for v0.8.11
 
 Commandline: `semgrep scan --exclude-rule "generic.secrets.security.detected-generic-secret.detected-generic-secret.semgrep-legacy.30980" --exclude-rule "python.flask.security.xss.audit.direct-use-of-jinja2.direct-use-of-jinja2" --exclude "*.yaml" --exclude "*.j2" --exclude "*.json" --timeout=0 --no-git-ignore`.
 Execute with `make semgrep`.
 
-Version: 1.182.1
+Version: 1.190.0
 
 Output:
 
 ```
-TODO
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 1197
+ • Targets scanned: 1038
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 1197 rules on 1038 files: 0 findings.
 ```
 
 ### validate_playbooks Results for v0.8.11
@@ -330,7 +1106,7 @@ Commandline: `ansible-lint`.
 Execute with: `make validate_playbooks`.
 
 ```
-TODO
+Passed: 0 failure(s), 0 warning(s) in 58 files processed of 58 encountered. Last profile that met the validation criteria was 'production'.
 ```
 
 ### validate_yaml Results for v0.8.11
@@ -341,7 +1117,11 @@ Execute with: `make validate_yaml`.
 Output:
 
 ```
-TODO
+Summary:
+     fail: 0
+     skip: 6
+  success: 1330
+    total: 1336
 ```
 
 ### YAMLlint Results for v0.8.11
@@ -353,7 +1133,7 @@ Version: 1.38.0
 
 Output:
 
-TODO
+No output.
 
 * [v0.8.10](#v0810)
     * [Downloads](#downloads-for-v0810)

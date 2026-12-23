@@ -73,7 +73,7 @@ tests have been added for the moved code.
 
 * _General_:
     * [ ] Release __CMT__ v0.8.11.
-    * [ ] tests: Achieve 60% test coverage for `clustermanagementtoolkit/*.py`.
+    * [x] tests: Achieve 60% test coverage for `clustermanagementtoolkit/*.py`.
     * [x] Refactor clustermanagementtoolkit/*.py into individual modules.
 
 ## Early 2027 roadmap
