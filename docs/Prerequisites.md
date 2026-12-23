@@ -21,7 +21,7 @@ purpose of just adding macOS support.
 * `python3-prctl` (not a strict necessity, recommended for cleaner ps output)
 * `python3-ruyaml` _or_ `python3-ruamel.yaml` (ruyaml seems to be more actively maintained, but either is fine)
 * `python3-setuptools` (>= 83.0.0; this is not a direct dependency, this is to ensure that a security issue in ansible-runner is fixed)
-* `python3-ujson` (>= 5.13.0; not a strict necessity, just a nice performance improvement when dumping JSON data)
+* `python3-ujson` (>= 6.0.0; not a strict necessity, just a nice performance improvement when dumping JSON data)
 * `python3-urllib3` (>= 2.7.0)
 * `python3-validators` (>= 0.28.3)
 * `python3-yaml` (>= 6.0)

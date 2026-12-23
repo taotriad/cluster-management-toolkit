@@ -176,7 +176,7 @@ No known regressions, but the large amount of refactoring may have introduced is
 | ruamel.yaml    | 0.17.21         | Unsupported distros [1]                 |
 | ruyaml         | 0.91.0          | Unsupported distros [1]                 |
 | setuptools     | 84.1.0          | openSUSE/SLES/RHEL, unsupported distros |
-| ujson          | 5.13.0          | openSUSE/SLES/RHEL, unsupported distros |
+| ujson          | 6.0.0           | openSUSE/SLES/RHEL, unsupported distros |
 | urllib3        | 2.8.0           | openSUSE/SLES, unsupported distros      |
 | validators     | 0.28.3          | openSUSE/SLES/RHEL, unsupported distros |
 
