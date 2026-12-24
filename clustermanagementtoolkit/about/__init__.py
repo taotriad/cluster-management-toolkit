@@ -19,7 +19,7 @@ LICENSE: str = "This is free software; see the source for copying conditions.  T
 
 PROGRAM_SUITE_NAME: str = "CMT"
 PROGRAM_SUITE_FULL_NAME: str = "Cluster Management Toolkit for Kubernetes"
-PROGRAM_SUITE_VERSION: str = "0.8.10"
+PROGRAM_SUITE_VERSION: str = "0.8.11"
 
 UI_PROGRAM_NAME: str = "cmu"
 UI_PROGRAM_VERSION: str = "0.5.8"
